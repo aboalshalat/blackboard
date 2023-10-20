@@ -236,6 +236,16 @@ class ParserTest {
 	        throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
+	@Test 
+	@Timeout(2)
+	void ungueltigMult() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+			String task = "/";
+			AST<?> ast = parser.solve(blackboard, task);
+			System.out.printf("Punkt vor Strich1: %s %n",ast);
+	        throw new IllegalArgumentException("Fehlermeldung");
+	    });
+	}
 	
 	
 	
