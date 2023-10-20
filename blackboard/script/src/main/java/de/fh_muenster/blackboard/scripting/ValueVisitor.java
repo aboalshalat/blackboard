@@ -59,6 +59,15 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		case PLUS:
 			ret = ls + rs;
 			break;
+		case MINUS:
+			ret = ls - rs;
+			break;
+		case DIVIDE:
+			ret = ls / rs;
+			break;
+		case TIMES:
+			ret = ls * rs;
+			break;
 		// TODO rest of the operations missing
 		default:
 			throw new IllegalArgumentException("unkown operation: " + op);

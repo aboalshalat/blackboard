@@ -69,7 +69,6 @@ class ValueVisitorTest {
 	}
 
 	@Test
-	@Timeout(2)
 	@Disabled
 	void testArithmetic() throws Exception {
 		String task = "  7.5 + 3 * 5 - 2.25";
@@ -77,5 +76,35 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(expected, returned, delta);
 	}
+	
+	// Unsere Tests
+	@Test
+	@Timeout(2)
+	void testMinus() throws Exception {
+		String task = "7.5 - 2.0";
+		double excpeted = 5.5;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testMult() throws Exception{
+		String task = "6.0 / 3.0";
+		double excpeted = 2.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testDiv() throws Exception{
+		String task = "6.0 / 3.0";
+		double excpeted = 2.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
 
+ 
 }
