@@ -243,7 +243,8 @@ class ParserTest {
 			String task = "/";
 			AST<?> ast = parser.solve(blackboard, task);
 			System.out.printf("Punkt vor Strich1: %s %n",ast);
-	        throw new IllegalArgumentException("Fehlermeldung");
+			System.out.println("Commmit");
+			throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
 	
