@@ -90,8 +90,8 @@ class ValueVisitorTest {
 	@Test
 	@Timeout(2)
 	void testMult() throws Exception{
-		String task = "6.0 / 3.0";
-		double excpeted = 2.0;
+		String task = "6.0 * 3.0";
+		double excpeted = 18.0;
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excpeted, returned, delta);
 	}
