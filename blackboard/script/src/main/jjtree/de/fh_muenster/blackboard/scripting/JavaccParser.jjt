@@ -158,12 +158,23 @@ protected AST<?> term(): {
   AST<?> n=null, m = null;
   Token op=null;}
 { 
-  ( n = leaf() 
-      (   (op= <POWER> | op=<TIMES> |op=< DIVIDE > ) m=leaf()
+  ( n = factor() 
+      (   (op= <POWER> | op=<TIMES> |op=< DIVIDE > ) m=factor()
           {
               n = node(n,op.image,m);
           }
       )* 
+  ) 
+   {
+	return n;
+   }
+}
+
+protected AST<?> factor(): {
+  AST<?> n=null;}
+{
+  ( <LPARA> n=expr() <RPARA> // Unterstützung für Klammern
+  | n = leaf()
   ) 
    {
 	return n;
@@ -182,6 +193,7 @@ protected AST<?> leaf(): {
 	return n;
    }
 }
+
 
 /** an identifier. */
 protected AST<String> id(): {Token t;} {

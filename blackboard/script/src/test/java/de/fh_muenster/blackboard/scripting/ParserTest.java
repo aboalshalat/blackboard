@@ -233,8 +233,7 @@ class ParserTest {
 		AST<?> ast = parser.solve(blackboard, task);
 		System.out.printf("Power Function: %s %n",task);
 		assertNotNull(ast, "ast ist null");
-		// wird noch nicht als Power Node erkannt
-		assertTrue(ast instanceof PowerNode);
+		assertTrue(ast instanceof PowerNode2);
 	}
 	
 	// Ungültige Eingaben

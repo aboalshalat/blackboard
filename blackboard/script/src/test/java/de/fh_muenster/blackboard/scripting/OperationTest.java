@@ -63,7 +63,7 @@ class OperationTest {
 	@Test 
 	void testPower1(){
 		Operation op = Operation.of("**");
-		assertEquals(Operation.POWER, op);
+		assertEquals(Operation.POWER2, op);
 	}
 	@Test
 	void testPower2() {

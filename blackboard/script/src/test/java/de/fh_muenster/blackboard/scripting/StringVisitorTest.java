@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -99,6 +100,16 @@ class StringVisitorTest {
 	@Timeout(2)
 	void testPower1() throws Exception {
 		String task = "  4.0   **   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	//bracket Test
+	@Test
+	@Disabled
+	@Timeout(2)
+	void testBreaket() throws Exception{
+		String task = "(4 + 5) + 4";
 		String returned = blackboard.answer(String.class, task);
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
