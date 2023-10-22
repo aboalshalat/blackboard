@@ -65,4 +65,42 @@ class StringVisitorTest {
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
+	// Test Mult
+	@Test
+	@Timeout(2)
+	void testMult() throws Exception {
+		String task = "  4   *   3.2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	// Test Divide
+	@Test
+	@Timeout(2)
+	void testDivide() throws Exception {
+		String task = "  4.0   /   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	// Test Power
+	@Test
+	@Timeout(2)
+	void testPower() throws Exception {
+		String task = "  4.0  ^   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	// Test Power2
+	@Test
+	@Timeout(2)
+	void testPower1() throws Exception {
+		String task = "  4.0   **   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
 }

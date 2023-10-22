@@ -153,12 +153,13 @@ protected AST<?> expr(): {
    }
 }
 
+// Add Mult and Divide
 protected AST<?> term(): {
   AST<?> n=null, m = null;
   Token op=null;}
-{  // TODO more arithmetic operations are missing with appropriate  rang.
-  ( n = leaf()
-      (   (op=< TIMES > |op=< DIVIDE >) m=leaf()
+{ 
+  ( n = leaf() 
+      (   (op= <POWER> | op=<TIMES> |op=< DIVIDE > ) m=leaf()
           {
               n = node(n,op.image,m);
           }

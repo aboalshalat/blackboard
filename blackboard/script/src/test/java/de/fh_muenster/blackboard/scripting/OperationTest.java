@@ -60,6 +60,16 @@ class OperationTest {
 		Operation op = Operation.of("/");
 		assertEquals(Operation.DIVIDE, op);
 	}
+	@Test 
+	void testPower1(){
+		Operation op = Operation.of("**");
+		assertEquals(Operation.POWER, op);
+	}
+	@Test
+	void testPower2() {
+		Operation op = Operation.of("^");
+		assertEquals(Operation.POWER,op);
+	}
 
 	@Test
 	void testUnknown() {

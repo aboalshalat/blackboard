@@ -157,6 +157,10 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			return new TimesNode(ls, rs);
 		case DIVIDE:
 			return new DivideNode(ls, rs);
+		case POWER:
+			return new PowerNode(ls, rs);
+		case POWER2:
+			return new PowerNode2(ls, rs);
 		default:
 			throw new IllegalArgumentException("unknown operation: " + s);
 		}

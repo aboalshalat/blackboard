@@ -18,7 +18,7 @@
  *
  */
 package de.fh_muenster.blackboard.scripting;
-
+import java.lang.Math;
 /**
  * 
  */
@@ -67,6 +67,12 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			break;
 		case TIMES:
 			ret = ls * rs;
+			break;
+		case POWER:
+			ret = Math.pow(ls, rs);
+			break;
+		case POWER2:
+			ret = Math.pow(ls, rs);
 			break;
 		// TODO rest of the operations missing
 		default:

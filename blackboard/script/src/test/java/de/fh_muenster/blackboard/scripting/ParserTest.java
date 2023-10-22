@@ -225,6 +225,18 @@ class ParserTest {
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof DivideNode);
 	}
+	// power
+	@Test
+	@Timeout(2)
+	void powerTest()throws Exception{
+		String task = "5 ** 4";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("Power Function: %s %n",task);
+		assertNotNull(ast, "ast ist null");
+		// wird noch nicht als Power Node erkannt
+		assertTrue(ast instanceof PowerNode);
+	}
+	
 	// Ungültige Eingaben
 	@Test 
 	@Timeout(2)
@@ -247,6 +259,7 @@ class ParserTest {
 			throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
+	
 	
 	
 	
