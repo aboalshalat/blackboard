@@ -106,10 +106,28 @@ class StringVisitorTest {
 	}
 	//bracket Test
 	@Test
-	@Disabled
 	@Timeout(2)
 	void testBreaket() throws Exception{
-		String task = "(4 + 5) + 4";
+		String task = "4 * (4 + 5)";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	//bracket Test
+	@Test
+	@Timeout(2)
+	void testMult2() throws Exception{
+		String task = "4 * 6 + 4 * 5)";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	//bracket Test
+	@Test
+	@Timeout(2)
+	void testNegativeSign() throws Exception{
+		String task = " -4";
 		String returned = blackboard.answer(String.class, task);
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);

@@ -158,8 +158,8 @@ protected AST<?> term(): {
   AST<?> n=null, m = null;
   Token op=null;}
 { 
-  ( n = factor() 
-      (   (op= <POWER> | op=<TIMES> |op=< DIVIDE > ) m=factor()
+  ( n = power() 
+      (   (op=<TIMES> |op=< DIVIDE > ) m=power()
           {
               n = node(n,op.image,m);
           }
@@ -170,10 +170,28 @@ protected AST<?> term(): {
    }
 }
 
+
+protected AST<?> power(): {
+  AST<?> n=null, m = null;
+  Token op=null;}
+{ 
+  ( n = factor() 
+      (   (op= <POWER>) m=factor()
+          {
+              n = node(n,op.image,m);
+          }
+      )* 
+  ) 
+   {
+	return n;
+   }
+}
+
+// supported breakest
 protected AST<?> factor(): {
   AST<?> n=null;}
 {
-  ( <LPARA> n=expr() <RPARA> // Unterstützung für Klammern
+  (  <LPARA> n=expr() <RPARA> 
   | n = leaf()
   ) 
    {
@@ -181,15 +199,20 @@ protected AST<?> factor(): {
    }
 }
 
+
 protected AST<?> leaf(): {
   AST<?> n=null, m = null;
-  Token op=null;}
+  Token op=null, s = null;}
 {
+  (s = <PLUS > | s = < MINUS>)?
   ( n = id()
   | n = integer()
   | n = floating()
   ) 
    {
+    if(s != null) {
+      return node(n, s.image);
+       }
 	return n;
    }
 }

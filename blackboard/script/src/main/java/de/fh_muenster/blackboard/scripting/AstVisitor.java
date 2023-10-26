@@ -64,4 +64,12 @@ public interface AstVisitor<V> extends KnowledgeSource<AST<?>, V> {
 	 * @return V value
 	 */
 	V visit(AssignNode n);
+	
+	/**
+	 * visit a sign node.
+	 * 
+	 * @param n node to visit
+	 * @return V value
+	 */
+	V visit(SignNode n);
 }

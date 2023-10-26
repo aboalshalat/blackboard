@@ -196,7 +196,6 @@ class ParserTest {
 	}
 	
 
-	
 	@Test
 	@Timeout(2)
 	void assignmentAddTest() throws Exception {
@@ -217,9 +216,9 @@ class ParserTest {
 	}
 	// mult and Divison
 	@Test
-	@Timeout(2)
-	void multAndDivAndAddAndSub()throws Exception {
-		String taskt = "5 + 4 - 1 * 4 + 10 / 2";
+	@Timeout(2) 
+	void notWorkingMult()throws Exception {
+		String taskt = "5 * 4 + 5 * 7";
 		AST<?> ast = parser.solve(blackboard, taskt);
 		System.out.printf("All Symbols :%s %n",ast);
 		assertNotNull(ast, "ast ist null");
@@ -231,9 +230,20 @@ class ParserTest {
 	void powerTest()throws Exception{
 		String task = "5 ** 4";
 		AST<?> ast = parser.solve(blackboard, task);
-		System.out.printf("Power Function: %s %n",task);
+		System.out.printf("Power Function: %s %n",ast);
 		assertNotNull(ast, "ast ist null");
 		assertTrue(ast instanceof PowerNode2);
+	}
+	
+	// power
+	@Test
+	@Timeout(2)
+	void powerTest2()throws Exception{
+		String task = "5 ** 4 ** ( 4 + 5)";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("Power Function: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
 	}
 	
 	// Ungültige Eingaben
@@ -258,6 +268,28 @@ class ParserTest {
 			throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
+	
+	// breaketTest
+	//TODO Muss fehler bekommen
+	@Test
+	@Timeout(2)
+	void breaketInvalid()throws Exception{
+		String task = "( 4+ 5))";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("breaketInvalid: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
+	@Test
+	@Timeout(2)
+	void breaketInvalid2()throws Exception{
+		String task = " 4+ 5 ) ";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("breaketInvalid: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
+	
 	
 	
 	

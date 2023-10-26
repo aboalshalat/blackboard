@@ -63,10 +63,13 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			ret = ls - rs;
 			break;
 		case DIVIDE:
+			if(rs == 0) {
+				throw new IllegalArgumentException("division by zero");
+			}
 			ret = ls / rs;
 			break;
 		case TIMES:
-			ret = ls * rs;
+			ret = ls * rs; 
 			break;
 		case POWER:
 			ret = Math.pow(ls, rs);
@@ -101,6 +104,22 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	public Double visit(Label n) {
 		// TODO
 		throw new IllegalStateException("not implemented yet");
+	}
+	/**
+	 * (non-Javadoc)
+	 * 
+	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
+	 */
+	@Override
+	public Double visit(SignNode n) {
+		double ret = 0;
+		double m = n.left().accept(this);
+		String s = n.data();
+		if(s.equals("-")) {
+			return (-1)*m;
+		}else {
+			return m;
+		}
 	}
 
 }

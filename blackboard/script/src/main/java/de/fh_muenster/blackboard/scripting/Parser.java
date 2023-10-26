@@ -140,6 +140,17 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 		return new AssignNode(id, expr);
 	}
 
+	
+	/**
+	 * Factory method to create an assignment AST.
+	 * 
+	 * @param id   the left side of the assignment
+	 * @param expr the right side of the assignment
+	 * @return AST
+	 */
+	protected AST<?> node(AST<?> id, String s) {
+		return new SignNode(id, s);
+	}
 	/**
 	 * Factory method to create an arithmetic operation AST.
 	 * 
