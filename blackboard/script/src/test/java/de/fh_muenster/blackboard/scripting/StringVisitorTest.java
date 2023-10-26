@@ -107,22 +107,31 @@ class StringVisitorTest {
 	//bracket Test
 	@Test
 	@Timeout(2)
-	void testBreaket() throws Exception{
+	void testBracket() throws Exception{
 		String task = "4 * (4 + 5)";
 		String returned = blackboard.answer(String.class, task);
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
 	
-	//bracket Test
+	//breaket Test
 	@Test
 	@Timeout(2)
-	void testMult2() throws Exception{
-		String task = "4 * 6 + 4 * 5)";
+	void illegalBracket() throws Exception{
+		String task = "4 * 6 + 4 - 5)";
 		String returned = blackboard.answer(String.class, task);
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
+	@Test
+	@Timeout(2)
+	void illegalBracket2() throws Exception{
+		String task = "(4 + 6 + 4 - 5";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
 	// signTests
 	@Test
 	@Timeout(2)

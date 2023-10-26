@@ -123,6 +123,7 @@ protected AST<?> statement(): {
       LOOKAHEAD(3) n = assignment()
     | LOOKAHEAD(2) n = expr()
   )
+  <EOF>
   {
     return n;
   }
