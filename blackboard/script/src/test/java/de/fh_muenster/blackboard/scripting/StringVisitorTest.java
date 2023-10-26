@@ -123,7 +123,7 @@ class StringVisitorTest {
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
-	//bracket Test
+	// signTests
 	@Test
 	@Timeout(2)
 	void testNegativeSign() throws Exception{
@@ -132,4 +132,23 @@ class StringVisitorTest {
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
+	
+	@Test
+	@Timeout(2)
+	void testNegativeSign2() throws Exception{
+		String task = " +4";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	//todo fux
+	@Test
+	@Timeout(2)
+	void testNegativeSign3() throws Exception{
+		String task = "-(4 + 5)";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+
 }

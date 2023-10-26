@@ -72,9 +72,15 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			ret = ls * rs; 
 			break;
 		case POWER:
+			if(ls < 0 && rs < 1 && rs > -1) {
+				throw new IllegalArgumentException("complex number");
+			}
 			ret = Math.pow(ls, rs);
 			break;
 		case POWER2:
+			if(ls < 0 && rs < 1 && rs > -1) {
+				throw new IllegalArgumentException("complex number");
+			}
 			ret = Math.pow(ls, rs);
 			break;
 		// TODO rest of the operations missing
