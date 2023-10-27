@@ -114,7 +114,8 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	/**
 	 * (non-Javadoc)
 	 * 
-	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
+	 * reads the SignNode
+	 * inverts the double value, if sign is negative else return double value
 	 */
 	@Override
 	public Double visit(SignNode n) {

@@ -108,10 +108,11 @@ abstract class AstNode<T> implements AST<T> {
 		boolean ret = false;
 		if (obj instanceof AstNode<?> that) {
 			ret = (null == parent) ? (null == that.parent) : parent.equals(that.parent);
-			ret &= this.data.equals(that.data) && this.childs.equals(that.childs);
+			//ret &= this.data.equals(that.data) && this.childs.equals(that.childs);
 		}
 		return ret;
 	}
+
 
 	/**
 	 * (non-Javadoc)

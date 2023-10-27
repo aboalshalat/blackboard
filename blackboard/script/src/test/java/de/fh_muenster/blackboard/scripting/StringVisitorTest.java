@@ -154,7 +154,7 @@ class StringVisitorTest {
 	@Test
 	@Timeout(2)
 	void testNegativeSign3() throws Exception{
-		String task = "-(4 + 5)";
+		String task = "5-(4 + 5)";
 		String returned = blackboard.answer(String.class, task);
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);

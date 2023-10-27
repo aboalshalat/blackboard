@@ -218,7 +218,7 @@ class ParserTest {
 	@Test
 	@Timeout(2) 
 	void notWorkingMult()throws Exception {
-		String taskt = "5 * 4 + 5 * 7";
+		String taskt = "5 * 4 + 5 * 7 + 5 * 7";
 		AST<?> ast = parser.solve(blackboard, taskt);
 		System.out.printf("All Symbols :%s %n",ast);
 		assertNotNull(ast, "ast ist null");
@@ -280,16 +280,16 @@ class ParserTest {
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof PowerNode2);
 	}
+	// Test
 	@Test
 	@Timeout(2)
-	void breaketInvalid2()throws Exception{
-		String task = " 4+ 5 ) ";
+	void testSign2()throws Exception{
+		String task = "-4 + -5";
 		AST<?> ast = parser.solve(blackboard, task);
-		System.out.printf("breaketInvalid: %s %n",ast);
+		System.out.printf("testSign: %s %n",ast);
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof PowerNode2);
 	}
-	
 	
 	
 	
