@@ -112,7 +112,7 @@ TOKEN : {  < TIMES : "*" > }
 TOKEN : {  < DIVIDE: "/" > }  
 TOKEN : {  < POWER : "^" | "**" > }  
 TOKEN : {  < LPARA : "(" > }  
-TOKEN : {  < RPARA : ")" > }  
+TOKEN : {  < RPARA : ")" > }
 
 
 /** statement. */
@@ -133,8 +133,12 @@ protected AST<?> statement(): {
 protected AST<?> assignment(): {
   AST<?> n=null, m = null;  AST<String> id;}
 {
-  ( id = id() < ASSIGN > m = expr() {n = node(id,m);  return n; }) 
+  ( (id = id() < ASSIGN > m = expr() (<SEMI>)?)+
+  {n = node(id,m);
+  return n; }
+  ) 
 }
+
 
 
 /** additive expression. */

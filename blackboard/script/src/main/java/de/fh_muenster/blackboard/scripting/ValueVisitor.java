@@ -19,6 +19,7 @@
  */
 package de.fh_muenster.blackboard.scripting;
 import java.lang.Math;
+import java.util.Map;
 /**
  * 
  */
@@ -95,10 +96,13 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 * 
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.AssignNode)
 	 */
-	@Override
+	@Override 
 	public Double visit(AssignNode n) {
-		// TODO
-		throw new IllegalStateException("not implemented yet");
+		double value = n.right().accept(this);
+
+		System.out.format("Value Visitor Return: = %f", value);
+		return value;
+		
 	}
 
 	/**

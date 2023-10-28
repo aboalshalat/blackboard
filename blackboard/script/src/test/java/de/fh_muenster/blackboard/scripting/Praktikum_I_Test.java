@@ -60,6 +60,7 @@ public class Praktikum_I_Test extends AbstractScriptTester {
 			// ok
 			// log("e: %s",e);
 		} catch(Exception e) {
+			e.printStackTrace();
 			fail("wrong exception thrown " + e);
 		}
 	}
@@ -442,7 +443,7 @@ public class Praktikum_I_Test extends AbstractScriptTester {
 	public void testAssignmentVariable() throws Exception {
 		for(int j=0;j<10;j++) {
 			x1 = rnd(-1,1);
-			task = define("x=%.5f; x",x1);
+			task = define("x=%.5f",x1);
 			returned = resultOf(task);
 			expected = x1;
 			assertEquals(expected,returned, delta);

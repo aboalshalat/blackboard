@@ -51,7 +51,6 @@ class ParserTest {
 	}
 
 	@Test
-	//@Disabled
 	@Timeout(2)
 	void testAddition() throws Exception {
 		assertNotNull(blackboard, "blackboar is NP");
@@ -98,7 +97,7 @@ class ParserTest {
 	//@Disabled
 	@Timeout(2)
 	void testAssignment() throws Exception {
-		String task = " x  = 3.25";
+		String task = " x  = 3.25;";
 		AST<?> ast = parser.solve(blackboard, task);
 		assertNotNull(ast, "ast is null");
 		assertTrue(ast instanceof AssignNode);
@@ -199,7 +198,7 @@ class ParserTest {
 	@Test
 	@Timeout(2)
 	void assignmentAddTest() throws Exception {
-		String task = "y = 4 + 5";
+		String task = "y = 4 + 5;";
 		AST<?> ast = parser.solve(blackboard, task);
 		System.out.printf("Assignment mit add: %s %n", ast);
 		assertNotNull(ast, "ast ist null");
@@ -291,8 +290,15 @@ class ParserTest {
 		//assertTrue(ast instanceof PowerNode2);
 	}
 	
-	
-	
+	@Test
+	@Timeout(2)
+	void testAssign()throws Exception{
+		String task = "a = 5; b = 5; c = a + b;";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("testSign: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
 	
 	
 	
