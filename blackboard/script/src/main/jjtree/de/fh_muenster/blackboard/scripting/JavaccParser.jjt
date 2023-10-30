@@ -183,7 +183,7 @@ protected AST<?> power(): {
   Token op=null;}
 { 
   ( n = factor() 
-      (   (op= <POWER>) m=factor()
+      (   (op= <POWER>) m=power()
           {
               n = node(n,op.image,m);
           }
