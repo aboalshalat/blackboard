@@ -245,26 +245,23 @@ class ParserTest {
 		//assertTrue(ast instanceof PowerNode2);
 	}
 	
-	// Ungültige Eingaben
+	// invalid Input
 	@Test 
 	@Timeout(2)
-	void ungueltigAdd() {
+	void invalidAdd() {
 	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
 			String task = "+";
 			AST<?> ast = parser.solve(blackboard, task);
 			System.out.printf("Punkt vor Strich1: %s %n",ast);
-	        throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
 	@Test 
 	@Timeout(2)
-	void ungueltigMult() {
+	void invalidDiv() {
 	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
 			String task = "/";
 			AST<?> ast = parser.solve(blackboard, task);
 			System.out.printf("Punkt vor Strich1: %s %n",ast);
-			System.out.println("Commmit");
-			throw new IllegalArgumentException("Fehlermeldung");
 	    });
 	}
 	
@@ -272,12 +269,14 @@ class ParserTest {
 	//TODO Muss fehler bekommen
 	@Test
 	@Timeout(2)
-	void breaketInvalid()throws Exception{
+	void breaketInvalid() {
+	 Exception exception = assertThrows(IllegalArgumentException.class, () -> {
 		String task = "( 4+ 5))";
 		AST<?> ast = parser.solve(blackboard, task);
 		System.out.printf("breaketInvalid: %s %n",ast);
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof PowerNode2);
+	 });
 	}
 	// Test
 	@Test
