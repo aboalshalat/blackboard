@@ -56,7 +56,9 @@ public class JavaccParser extends Parser {
 		} catch (ParseException e) {
 			//e.printStackTrace();
 			throw new IllegalArgumentException(stm);
-		}
+		} catch (TokenMgrError e) {
+		  	throw new IllegalArgumentException(stm);
+		  }
 		return ret;
 	}  
 }
