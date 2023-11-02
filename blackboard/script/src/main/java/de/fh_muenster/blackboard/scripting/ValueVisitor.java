@@ -115,6 +115,11 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		// TODO
 		throw new IllegalStateException("not implemented yet");
 	}
+	
+	@Override
+	public Double visit(BracketNode b) {
+		return b.left().accept(this);
+		}
 	/**
 	 * (non-Javadoc)
 	 * 

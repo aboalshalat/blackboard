@@ -83,5 +83,9 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 	public String visit(SignNode n) {
 		return String.format("%s%s", n.data(), n.left());
 	}
+	@Override
+	public String visit(BracketNode n) {
+		return String.format("(%s)",n.left());
+	}
 
 }

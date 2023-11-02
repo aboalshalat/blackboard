@@ -175,7 +175,6 @@ class ParserTest {
 	}
 	
 	@Test
-	@Disabled
 	@Timeout(2)
 	void testMultAndAdd()throws Exception {
 		String task = "4 * 5 + 3";
@@ -282,7 +281,7 @@ class ParserTest {
 	@Test
 	@Timeout(2)
 	void testSign2()throws Exception{
-		String task = "-4 + -5";
+		String task = "(-4 + -5)";
 		AST<?> ast = parser.solve(blackboard, task);
 		System.out.printf("testSign: %s %n",ast);
 		assertNotNull(ast, "ast ist null");

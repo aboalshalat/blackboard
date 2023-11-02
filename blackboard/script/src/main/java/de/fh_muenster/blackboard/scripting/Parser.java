@@ -146,15 +146,20 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 	 * 
 	 * @param term  the value
 	 * @param sign	the sign (+|-)
-	 * @return AST
+	 * @return AS
 	 */
 	protected AST<?> node(AST<?> term, String sign) {
-		if(sign.equals("+")){
+		switch(sign) {
+		case "+":
 			return new SignNode(term, Operation.PLUS);
-		}else {
+		case "-":
 			return new SignNode(term, Operation.MINUS);
+		case ")":
+			return new BracketNode(term);
+		default:
+			throw new IllegalArgumentException("unknown node");
 		}
-
+		
 	}
 	/**
 	 * Factory method to create an arithmetic operation AST.

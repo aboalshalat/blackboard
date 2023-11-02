@@ -196,13 +196,19 @@ protected AST<?> power(): {
 
 // supported breakest
 protected AST<?> factor(): {
-  AST<?> n=null;}
+  AST<?> n=null;Token s = null;}
 {
-  (  <LPARA> n=expr() <RPARA> 
+  ( <LPARA> n=expr() s = <RPARA>  
   | n = leaf()
   )
    {
-	return n;
+     if(s != null) {
+       return node(n, s.image);
+       }
+    else {
+      	return n;
+      }
+
    }
 }
 
