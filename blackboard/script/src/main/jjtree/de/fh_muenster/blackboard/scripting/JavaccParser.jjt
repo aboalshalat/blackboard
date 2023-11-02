@@ -200,7 +200,7 @@ protected AST<?> factor(): {
 {
   (  <LPARA> n=expr() <RPARA> 
   | n = leaf()
-  ) 
+  )
    {
 	return n;
    }

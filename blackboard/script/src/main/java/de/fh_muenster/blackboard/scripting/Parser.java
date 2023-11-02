@@ -142,14 +142,19 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 
 	
 	/**
-	 * Factory method to create an assignment AST.
+	 * Factory method to create an Sign AST.
 	 * 
-	 * @param id   the left side of the assignment
-	 * @param expr the right side of the assignment
+	 * @param term  the value
+	 * @param sign	the sign (+|-)
 	 * @return AST
 	 */
-	protected AST<?> node(AST<?> id, String s) {
-		return new SignNode(id, s);
+	protected AST<?> node(AST<?> term, String sign) {
+		if(sign.equals("+")){
+			return new SignNode(term, Operation.PLUS);
+		}else {
+			return new SignNode(term, Operation.MINUS);
+		}
+
 	}
 	/**
 	 * Factory method to create an arithmetic operation AST.

@@ -120,5 +120,22 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excepted, returned, delta);
 	}
+	
+	@Test
+	@Timeout(2)
+	void test() throws Exception{
+		String task = "5 + 6.0 * 3.0-4";
+		double excpeted = 19.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	@Test
+	@Timeout(2)
+	void signTest() throws Exception{
+		String task = "-4";
+		double excpeted = -4;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
  
 }

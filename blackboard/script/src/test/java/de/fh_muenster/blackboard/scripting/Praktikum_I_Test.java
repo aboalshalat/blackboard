@@ -470,7 +470,6 @@ public class Praktikum_I_Test extends AbstractScriptTester {
 			assertEquals(expected,returned, delta);
 		}
 	}
-
 	@Test
 	@Timeout(1)
 	public void testReAssign() throws Exception {

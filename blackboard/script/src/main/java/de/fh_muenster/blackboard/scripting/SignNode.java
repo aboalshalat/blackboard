@@ -1,8 +1,13 @@
 package de.fh_muenster.blackboard.scripting;
 
-public class SignNode extends AbstractBinaryNode<String> {
-	SignNode(AST<?> value, String s) {
-			super(value, s);
+public class SignNode extends OperationNode {
+	private Operation o;
+	SignNode(AST<?> value, Operation o) {
+			super(value, o);
+			this.o = o;
+	}
+	public Operation getOperation() {
+		return o;
 	}
 	
 	/**
@@ -12,7 +17,7 @@ public class SignNode extends AbstractBinaryNode<String> {
 	 */
 	@Override
 	public String toString() {
-		return String.format("%s", data());
+		return String.format("%s%s", data(), childs().get(0).data());
 	}
 
 

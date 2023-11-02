@@ -125,8 +125,8 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	public Double visit(SignNode n) {
 		double ret = 0;
 		double m = n.left().accept(this);
-		String s = n.data();
-		if(s.equals("-")) {
+		Operation e = n.getOperation();
+		if(e == Operation.MINUS) {
 			return (-1)*m;
 		}else {
 			return m;
