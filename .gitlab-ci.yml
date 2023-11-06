@@ -1,42 +1,61 @@
-# This file is a template, and might need editing before it works on your project.
-# You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
-# To contribute improvements to CI/CD templates, please follow the Development guide at:
-# https://docs.gitlab.com/ee/development/cicd/templates.html
-# This specific template is located at:
-# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Gradle.gitlab-ci.yml
-
-# This is the Gradle build system for JVM applications
-# https://gradle.org/
-# https://github.com/gradle/gradle
-
-image: gradle:alpine
+image: gradle:8.4-jdk20   #  still no gcc
+# image: gradle:8.3-jdk19 #  not existent 
+# image: gradle:8.4-jdk19 #  not existent
+# image: gradle:8.3-jdk17 # runing but old versions
+# =========================================================== #
+# GitLab CI/CD configuration of N. Wulff for HPK-WiSe23/24    #
+# =========================================================== #
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 before_script:
-  - GRADLE_USER_HOME="$(pwd)/.gradle"
-  - export GRADLE_USER_HOME
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+  ## install a C++ compiler missing in the docker image
+  ## - apt-get update -yqq
+  ## - apt-get install -yqq --no-install-recommends g++
 
-build:
+
+stages:          # List of stages for jobs, and their order of execution
+  - build
+  - test
+  - deploy
+
+build-job:       # This job runs in the build stage, which runs first.
   stage: build
-  script: gradle --build-cache assemble
+  script: gradle --build-cache build -x test
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: push
     paths:
       - build
+      - gradle
       - .gradle
 
-test:
+unit-test-job:   # This job runs in the test stage.
   stage: test
-  script: gradle check
+  script: gradle --build-cache test -x build
+  artifacts:   # export test-results to GitLab
+    reports:
+      junit: 
+        -  analysis/build/test-results/test/TEST-*.xml  
+        -  blackboard/build/test-results/test/TEST-*.xml  
+        -  javaccparser/build/test-results/test/TEST-*.xml  
+        -  script/build/test-results/test/TEST-*.xml  
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
     paths:
       - build
+      - gradle
       - .gradle
 
-deploy:
-  stage: deploy
-  script: echo "Define your deployment script!"
-  environment: production
+deploy-job:      # This job runs in the deploy stage.
+  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+  script: gradle --build-cache publishToMavenLocal -x build -x test 
+  cache: 
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+       - build
+       - gradle
+       - .gradle
