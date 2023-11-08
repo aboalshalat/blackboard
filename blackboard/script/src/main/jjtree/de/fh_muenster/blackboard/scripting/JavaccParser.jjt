@@ -122,32 +122,35 @@ protected AST<?> statement(): {
   AST<?> n=null;}
 {
   (   // TODO functions are missing
-      LOOKAHEAD(3) n = assignment()
-    | LOOKAHEAD(2) n = expr()
-  )
-  <EOF>
+    (  LOOKAHEAD(3) n = assignment()| LOOKAHEAD(2) n = expr()| n = leaf())(< SEMI >)?)*
+    <EOF>
   {
     return n;
   }
 }
 
+
+
 /** assignment. */
 protected AST<?> assignment(): {
-  AST<?> n=null, m = null;  AST<String> id;}
+  AST<?> n=null, m = null; AST<String> id; Token s = null;}
 {
-  ( (id = id() < ASSIGN > m = expr() (<SEMI>)?)+
-  {n = node(id,m);
-  return n; }
-  ) 
+  (id = id() < ASSIGN > m = expr()
+  	{
+   	 n = node(id,m);
+  	}
+)
+  {
+    return n;
+  }
 }
-
 
 
 /** additive expression. */
 protected AST<?> expr(): {
   AST<?> n=null, m = null;
   Token op=null;}
-{  // TODO more arithmetic operations are missing with appropriate  rang.
+{  
   ( n = term()
       (   (op=< PLUS > |op=< MINUS >) m=term()
           {

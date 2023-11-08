@@ -19,12 +19,14 @@
  */
 package de.fh_muenster.blackboard.scripting;
 import java.lang.Math;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Stack;
 /**
  * 
  */
 public class ValueVisitor extends AbstractAstVisitor<Double> {
-
+	public static Map<String,Stack<AST<?>>> mapstack = new HashMap<>();
 	/**
 	 * (non-Javadoc)
 	 * 
@@ -98,10 +100,7 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override 
 	public Double visit(AssignNode n) {
-		double value = n.right().accept(this);
-
-		System.out.format("Value Visitor Return: = %f", value);
-		return value;
+		return n.right().accept(this);
 		
 	}
 
@@ -112,8 +111,10 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override
 	public Double visit(Label n) {
-		// TODO
-		throw new IllegalStateException("not implemented yet");
+		AST<?> value= mapstack.get(n.data()).pop();
+		if (value.data() instanceof Double || value.data() instanceof Long)
+			mapstack.get(n.data()).push(value);
+		return value.accept(this);
 	}
 	
 	@Override

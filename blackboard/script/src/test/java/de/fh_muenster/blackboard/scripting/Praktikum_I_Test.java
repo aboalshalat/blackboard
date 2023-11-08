@@ -479,6 +479,7 @@ public class Praktikum_I_Test extends AbstractScriptTester {
 			task = define("x=%.5f; y=%.5f; z=x+y; y=x^y**z; y",x1,x2);
 			//log("task: %s",task);
 			returned = resultOf(task);
+			System.out.println(returned);
 			expected = pow(x1,pow(x2,x1+x2));
 			assertEquals(expected,returned, delta);
 		}

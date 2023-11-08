@@ -125,7 +125,7 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 	 * @param v value
 	 * @return AST
 	 */
-	protected AST<String> node(String s) {
+	protected AST<String> node (String s) {
 		return AST.of(s);
 	}
 

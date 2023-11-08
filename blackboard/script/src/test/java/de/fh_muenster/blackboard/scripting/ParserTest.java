@@ -256,6 +256,15 @@ class ParserTest {
 	}
 	@Test 
 	@Timeout(2)
+	void invalidMult() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+			String task = "*";
+			AST<?> ast = parser.solve(blackboard, task);
+			System.out.printf("Punkt vor Strich1: %s %n",ast);
+	    });
+	}
+	@Test 
+	@Timeout(2)
 	void invalidDiv() {
 	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
 			String task = "/";
@@ -287,13 +296,22 @@ class ParserTest {
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof PowerNode2);
 	}
+	@Test
+	@Timeout(2)
+	void testSign3()throws Exception{
+		String task = "(-4 + -5) * (-4 + 5)";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("testSign: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
 	
 	@Test
 	@Timeout(2)
 	void testAssign()throws Exception{
-		String task = "a = 5; b = 5; c = a + b;";
+		String task = "a = 5; b = 6; c = a + b;";
 		AST<?> ast = parser.solve(blackboard, task);
-		System.out.printf("testSign: %s %n",ast);
+		System.out.printf("testAssign: %s %n",ast);
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof PowerNode2);
 	}
