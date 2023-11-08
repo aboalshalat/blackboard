@@ -122,7 +122,7 @@ protected AST<?> statement(): {
   AST<?> n=null;}
 {
   (   // TODO functions are missing
-    (  LOOKAHEAD(3) n = assignment()| LOOKAHEAD(2) n = expr()| n = leaf())(< SEMI >)?)*
+    (  LOOKAHEAD(3) n = assignment()| LOOKAHEAD(2) n = expr())(< SEMI >)?)*
     <EOF>
   {
     return n;
