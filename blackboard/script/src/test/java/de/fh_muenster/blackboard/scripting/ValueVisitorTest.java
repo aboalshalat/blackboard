@@ -137,5 +137,23 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excpeted, returned, delta);
 	}
+	
+	// Add Tests for Value
+	@Test
+	@Timeout(2)
+	void assignArithmeticTest() throws Exception{
+		String task = "a = 6; b = 10; c = 5^a; d = a + b + c;";
+		double expected = Math.pow(5, 6) + 10 + 6;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(expected, returned);
+	}
+	@Test
+	@Timeout(2)
+	void assignArithmeticTest2() throws Exception{
+		String task = "c = x + y";
+		double expected = 6;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(expected, returned);
+	}
  
 }

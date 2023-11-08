@@ -110,11 +110,16 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
 	 */
 	@Override
-	public Double visit(Label n) {
-		AST<?> value= mapstack.get(n.data()).pop();
-		if (value.data() instanceof Double || value.data() instanceof Long)
-			mapstack.get(n.data()).push(value);
-		return value.accept(this);
+	public Double visit(Label n) throws IllegalArgumentException{
+		try {
+			AST<?> value= mapstack.get(n.data()).pop();
+			if (value.data() instanceof Double || value.data() instanceof Long)
+				mapstack.get(n.data()).push(value);
+			return value.accept(this);
+		}catch(NullPointerException e) {
+			System.err.printf("There is no %s Label in the Stack",(String)n.data());
+			throw new IllegalArgumentException();
+		}
 	}
 	
 	@Override
