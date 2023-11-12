@@ -22,6 +22,7 @@ package de.fh_muenster.blackboard.scripting;
 /**
  * Plus operation node
  */
+
 public class PlusNode extends OperationNode {
 	PlusNode(AST<?> left, AST<?> right) {
 		super(left, Operation.PLUS, right);
