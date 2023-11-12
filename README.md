@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Blackboard AM
+=======
+# Intelij HPK Project
+>>>>>>> 0f86b5b (Initial commit)
 
 
 
@@ -15,14 +19,22 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
+<<<<<<< HEAD
 git remote add origin https://git.fh-muenster.de/mk392960/blackboard-am.git
+=======
+git remote add origin https://git.fh-muenster.de/mk392960/intelij-hpk-project.git
+>>>>>>> 0f86b5b (Initial commit)
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
+<<<<<<< HEAD
 - [ ] [Set up project integrations](https://git.fh-muenster.de/mk392960/blackboard-am/-/settings/integrations)
+=======
+- [ ] [Set up project integrations](https://git.fh-muenster.de/mk392960/intelij-hpk-project/-/settings/integrations)
+>>>>>>> 0f86b5b (Initial commit)
 
 ## Collaborate with your team
 
