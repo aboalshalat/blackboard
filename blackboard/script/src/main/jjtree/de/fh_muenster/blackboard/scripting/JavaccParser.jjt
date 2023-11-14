@@ -115,6 +115,7 @@ TOKEN : {  < DIVIDE: "/" > }
 TOKEN : {  < POWER : "^" | "**" > }  
 TOKEN : {  < LPARA : "(" > }  
 TOKEN : {  < RPARA : ")" > }
+TOKEN : {  < COMA : "," > }
 
 
 /** statement. */
@@ -129,6 +130,19 @@ protected AST<?> statement(): {
   }
 }
 
+/*Function trying to define a function */
+protected AST<?> function(): {
+  AST< ?> n = null , e = null; AST<STRING> id, v; Toekn s = null; }
+  {
+    (id = id() < LPARA> v= id()  < RPARA> < ASSIGN> e = expr()
+    {
+      n = node(f, v, e);
+      }
+    )
+    {
+      return n;
+      }     
+}
 
 
 /** assignment. */
