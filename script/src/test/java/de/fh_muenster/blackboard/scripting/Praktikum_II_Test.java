@@ -261,5 +261,4 @@ public class Praktikum_II_Test extends Praktikum_I_Test {
 			assertEquals(expected,returned, delta);
 		}
 	}
-
 }

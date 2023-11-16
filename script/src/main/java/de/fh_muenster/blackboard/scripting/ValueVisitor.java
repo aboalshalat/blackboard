@@ -134,7 +134,8 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 
 	@Override
 	public Double visit(FunctionNode n) {
-		throw new IllegalArgumentException("Not Implemented yet");
+		double value = n.body().accept(this);
+		return value;
 	}
 
 
