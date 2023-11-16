@@ -160,6 +160,9 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			throw new IllegalArgumentException("unknown node");
 		}
 	}
+	protected  AST<?> node(AST<String> fname, AST<String> parameter, AST<?> expr){
+		return new FunctionNode(fname, parameter, expr);
+	}
 	/**
 	 * Factory method to create an arithmetic operation AST.
 	 * 
@@ -185,4 +188,6 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			throw new IllegalArgumentException("unknown operation: " + s);
 		}
 	}
+
+
 }

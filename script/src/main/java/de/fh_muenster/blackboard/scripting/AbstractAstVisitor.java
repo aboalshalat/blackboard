@@ -22,7 +22,7 @@ package de.fh_muenster.blackboard.scripting;
 import de.fh_muenster.blackboard.Blackboard;
 
 /**
- * 
+ *
  */
 abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 	/**
@@ -35,7 +35,7 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#hashCode()
 	 */
 	@Override
@@ -45,7 +45,7 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#equals(java.lang.Object)
 	 */
 	@Override
@@ -57,7 +57,7 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#toString()
 	 */
 	@Override
@@ -67,7 +67,7 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.KnowledgeSource#canHandle(de.fh_muenster.blackboard.Blackboard,
 	 *      java.lang.Object)
 	 */
@@ -78,7 +78,7 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.KnowledgeSource#solve(de.fh_muenster.blackboard.Blackboard,
 	 *      java.lang.Object)
 	 */

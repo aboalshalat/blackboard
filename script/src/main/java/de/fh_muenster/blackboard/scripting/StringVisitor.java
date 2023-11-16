@@ -26,7 +26,7 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.LongValue)
 	 */
 	@Override
@@ -36,7 +36,7 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.DoubleValue)
 	 */
 	@Override
@@ -46,7 +46,7 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
 	 */
 	@Override
@@ -56,7 +56,7 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.OperationNode)
 	 */
 	@Override
@@ -66,17 +66,17 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.AssignNode)
 	 */
 	@Override
 	public String visit(AssignNode n) {
 		return String.format("%s%s%s", n.left(), n.data(), n.right());
 	}
-	
+
 	/**
 	 * SignNode Output for Console
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.AssignNode)
 	 */
 	@Override
@@ -86,6 +86,11 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 	@Override
 	public String visit(BracketNode n) {
 		return String.format("(%s)",n.left());
+	}
+
+	@Override
+	public String visit(FunctionNode n) {
+		return null;
 	}
 
 }

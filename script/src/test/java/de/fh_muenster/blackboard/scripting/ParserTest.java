@@ -315,7 +315,18 @@ class ParserTest {
 		assertNotNull(ast, "ast ist null");
 		assertTrue(ast instanceof AssignNode);
 	}
-	
+	@Test
+	@Timeout(2)
+	void testFirstFunc()throws Exception{
+		String task = "f(x) =  5;";
+		AST<?> ast = parser.solve(blackboard, task);
+		if (ast == null){
+			System.out.println("Ist null");
+		}else{
+			System.out.printf("testFirstFunc: %s %n", ast);
+		}
+		assertNotNull(ast);
+	}
 	
 	
 }

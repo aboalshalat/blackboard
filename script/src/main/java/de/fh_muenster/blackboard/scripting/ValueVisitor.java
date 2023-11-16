@@ -22,6 +22,7 @@ import java.lang.Math;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
+import java.util.function.Function;
 
 /**
  * 
@@ -88,7 +89,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			}
 			ret = Math.pow(ls, rs);
 			break;
-		// TODO rest of the operations missing
 		default:
 			throw new IllegalArgumentException("unkown operation: " + op);
 		}
@@ -131,6 +131,18 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	public Double visit(BracketNode b) {
 		return b.left().accept(this);
 		}
+
+	@Override
+	public Double visit(FunctionNode n) {
+		throw new IllegalArgumentException("Not Implemented yet");
+	}
+
+
+
+	public Double visit(ParameterListNode n) {
+		throw new IllegalArgumentException("Function Node not implemented yet");
+	}
+
 	/**
 	 * (non-Javadoc)
 	 * 

@@ -40,7 +40,7 @@ import org.junit.jupiter.api.Timeout;
  * Extended test for Math and Scripting functions - state of exam II.
  * 
  */
-@Disabled
+
 public class Praktikum_II_Test extends Praktikum_I_Test {
    Function<double[], Double> fct;
    /**
@@ -89,7 +89,7 @@ public class Praktikum_II_Test extends Praktikum_I_Test {
 		try {
 			task = define("x=%.8f; f(x,y)=x*y; z=f(x)",x1);
 			returned = resultOf(task,7);
-			fail("wrong function argumtens not recognized");
+			fail("wrong function arguments not recognized");
 		} catch(IllegalArgumentException e) {
 			//log("e: %s",e.getMessage());
 			assertTrue(e.getMessage().contains("#args"));
@@ -101,7 +101,7 @@ public class Praktikum_II_Test extends Praktikum_I_Test {
 		try {
 			task = define("x=%.8f; z=pow(x)",x1);
 			returned = resultOf(task,7);
-			fail("wrong function argumtens not recognized");
+			fail("wrong function arguments not recognized");
 		} catch(IllegalArgumentException e) {
 			//log("e: %s",e.getMessage());
 			assertTrue(e.getMessage().contains("#args"));
