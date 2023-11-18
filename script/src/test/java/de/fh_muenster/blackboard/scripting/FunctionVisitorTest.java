@@ -32,9 +32,13 @@ class FunctionVisitorTest {
     @Test
     @Timeout(2)
     void testFunction(){
-        String task = "  4    +  3.2";
+        String task = "f(x) = 30*x;f(3)";
         AST<?> ast = parser.solve(blackboard, task);
-        assertNotNull(ast, "ast is null");
+        System.out.printf("%n %s", ast);
+        double returned = ast.accept(visitor);
+        double expected = 90;
+
+        assertEquals(expected, returned);
         //double returned = ast.accept(fvisitor);
 
 

@@ -34,6 +34,7 @@ public class FunctionNode extends AstNode<String> {
      */
     AST<String> functionName;
     List<AST<String>> parameterList;
+    FunctionVisitor fn;
 
 /*    FunctionNode(AST<String> id, AST<String> para, AST<?> body) {
         super(id.toString());
@@ -45,7 +46,8 @@ public class FunctionNode extends AstNode<String> {
         childs().add(body);
         functionName = id;
         parameterList = plist;
-
+        fn = new FunctionVisitor();
+        this.accept(fn);
     }
     /**
      * (non-Javadoc)

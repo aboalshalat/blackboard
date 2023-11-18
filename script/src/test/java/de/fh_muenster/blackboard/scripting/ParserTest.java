@@ -342,7 +342,7 @@ class ParserTest {
 	@Test
 	@Timeout(2)
 	void testFunctionWithFunctionCall()throws Exception{
-		String task = "f(1,2)";
+		String task = "f(x,y) = 20x+ y; f(1,2)";
 		AST<?> ast = parser.solve(blackboard, task);
 		if (ast == null){
 			System.out.println("Ist null");

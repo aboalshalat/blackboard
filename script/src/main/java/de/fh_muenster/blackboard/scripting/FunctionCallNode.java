@@ -15,7 +15,7 @@ public class FunctionCallNode extends AstNode<String>{
 
     @Override
     public <V> V accept(AstVisitor<V> visitor) {
-        return null;
+        return visitor.visit(this);
     }
     public String functionName(){
         return functionname.toString();
@@ -38,4 +38,5 @@ public class FunctionCallNode extends AstNode<String>{
     public boolean isLeaf() {
         return super.isLeaf();
     }
+
 }

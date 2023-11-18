@@ -20,6 +20,7 @@
 package de.fh_muenster.blackboard.scripting;
 import java.lang.Math;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Stack;
 import java.util.function.Function;
@@ -134,8 +135,7 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 
 	@Override
 	public Double visit(FunctionNode n) {
-		double value = n.body().accept(this);
-		return value;
+		return n.body().accept(this);
 	}
 	/**
 	 * (non-Javadoc)
@@ -145,7 +145,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override
 	public Double visit(SignNode n) {
-		double ret = 0;
 		double m = n.left().accept(this);
 		Operation e = n.getOperation();
 		if(e == Operation.MINUS) {
@@ -156,8 +155,16 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	}
 	@Override
 	public Double visit(FunctionCallNode n) {
-		double ret= 0;
-		throw new IllegalArgumentException("not implemented yet");
+		FunctionVisitor functionVisitor = new FunctionVisitor();
+		Function<double[],Double> function = functionVisitor.visit(n);
+
+		List<AST<?>> values = n.values();
+		double[] args = new double[values.size()];
+
+		for (int i = 0; i < args.length ; i++) {
+			args[i] = values.get(i).accept(this);
+		}
+		return function.apply(args);
 	}
 
 }
