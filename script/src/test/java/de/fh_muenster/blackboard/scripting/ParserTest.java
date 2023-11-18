@@ -327,6 +327,32 @@ class ParserTest {
 		}
 		assertNotNull(ast);
 	}
+	@Test
+	@Timeout(2)
+	void testFunctionWithMultipleArguments()throws Exception{
+		String task = "f(x,y) =  5;";
+		AST<?> ast = parser.solve(blackboard, task);
+		if (ast == null){
+			System.out.println("Ist null");
+		}else{
+			System.out.printf("testFirstFunc: %s %n", ast);
+		}
+		assertNotNull(ast);
+	}
+	@Test
+	@Timeout(2)
+	void testFunctionWithFunctionCall()throws Exception{
+		String task = "f(1,2)";
+		AST<?> ast = parser.solve(blackboard, task);
+		if (ast == null){
+			System.out.println("Ist null");
+		}else{
+			System.out.printf("testFirstFunctionCall: %s %n", ast);
+		}
+		assertNotNull(ast);
+	}
+
+
 	
 	
 }

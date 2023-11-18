@@ -143,11 +143,11 @@ AST<String> paraStrings = null; AST<?> n = null;}
 
 protected AST<?> functionCall(): {
 List<AST<?>> expressionList = new ArrayList<AST<?>>();
-AST<String> fname; AST<?> expr, exprs, n;
+AST<String> fname; AST<?> exp, exprs, n;
 }
     {
     //Functioncall, via Functionname, values, exprs
-        (fname = id() <LPARA> expr = expr() {expressionList.add(expr);} (<COMMA> exprs = expr() {expressionList.add(exprs);})* <RPARA>
+        (fname = id() <LPARA> exp = expr() {expressionList.add(exp);} (<COMMA> exprs = expr() {expressionList.add(exprs);})* <RPARA>
             {
              n = node(fname, expressionList);
             }
@@ -267,7 +267,7 @@ protected AST<?> leaf(): {
 {
   (s = <PLUS > | s = < MINUS>)?
   ( n = factor()
-  | n = id()
+  | (LOOKAHEAD(2) n = functionCall() | n = id())
   | n = integer()
   | n = floating()
   ) 

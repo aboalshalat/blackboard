@@ -5,10 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FunctionCallNode extends AstNode<String>{
-    private String functionname;
+    private AST<String> functionname;
     private List<AST<?>> values;
     public FunctionCallNode(AST<String> fname, List<AST<?>> values){
         super(fname.toString());
+        this.functionname = fname;
         this.values = values;
     }
 
@@ -17,10 +18,15 @@ public class FunctionCallNode extends AstNode<String>{
         return null;
     }
     public String functionName(){
-        return functionname;
+        return functionname.toString();
     }
     public List<AST<?>> values(){
         return values;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s(%s)",functionname,values);
     }
 
     @Override
