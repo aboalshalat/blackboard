@@ -83,6 +83,11 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 	public String visit(SignNode n) {
 		return String.format("%s%s", n.data(), n.left());
 	}
+	/**
+	 * SignNode Output for Console
+	 *
+	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.AssignNode)
+	 */
 	@Override
 	public String visit(BracketNode n) {
 		return String.format("(%s)",n.left());
@@ -90,7 +95,12 @@ public class StringVisitor extends AbstractAstVisitor<String> {
 
 	@Override
 	public String visit(FunctionNode n) {
-		return null;
+		return String.format("%s",n.toString());
 	}
+	@Override
+	public String visit(FunctionCallNode n){
+		return String.format("%s",n.toString());
+	}
+
 
 }

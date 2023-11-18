@@ -129,7 +129,7 @@ protected AST<?> statement(): {
     return n;
   }
 }
-
+// not neeeded
 protected AST<?> para(): {
 AST<String> paraStrings = null; AST<?> n = null;}
     { (paraStrings = id()
@@ -141,20 +141,39 @@ AST<String> paraStrings = null; AST<?> n = null;}
     }
 }
 
-protected AST<?> function(): {
-  AST< ?> n = null, e = null; AST<String> fname, p, v; Token s = null; }
-  {
-    (fname = id() < LPARA> p = id()  < RPARA> < ASSIGN> e = expr()
+protected AST<?> functionCall(): {
+List<AST<?>> expressionList = new ArrayList<AST<?>>();
+AST<String> fname; AST<?> expr, exprs, n;
+}
     {
-    // does not know the parameter
-    n = node(fname, p, e);
+    //Functioncall, via Functionname, values, exprs
+        (fname = id() <LPARA> expr = expr() {expressionList.add(expr);} (<COMMA> exprs = expr() {expressionList.add(exprs);})* <RPARA>
+            {
+             n = node(fname, expressionList);
+            }
+            )
+        {
+           return n;
+        }
+
+
+}
+
+protected AST<?> function(): {
+  AST< ?> n = null, e = null; AST<String> fname, p, x;
+  List<AST<String>> plist = new ArrayList<AST<String>>();
+  }
+  {
+    (fname = id() < LPARA> x=id() {plist.add(x);} (<COMMA> p = id() {plist.add(p);})*  < RPARA> < ASSIGN> e = expr()
+    {
+    n = node(fname, plist, e);
     // Function Node, but there is no List
-    // n = node(fname, p, e);
       }
     )
     {
       return n;
       }
+
 }
 
 

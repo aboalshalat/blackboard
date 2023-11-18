@@ -137,10 +137,19 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excpeted, returned, delta);
 	}
+
+	@Test
+	@Timeout(2)
+	void testAssign() throws Exception{
+		String task = "a = 5; c = a +6;";
+		double excpeted = 11;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
 	@Test
 	@Timeout(2)
 	void testFirstFunction() throws Exception{
-		String task = "f(x)= 5 + x;";
+		String task = "x = 4; f(x)= 5 + x;";
 		double excpeted = 9;
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excpeted, returned, delta);

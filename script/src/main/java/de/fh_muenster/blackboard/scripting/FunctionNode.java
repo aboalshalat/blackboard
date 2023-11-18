@@ -32,15 +32,20 @@ public class FunctionNode extends AstNode<String> {
      * @param parameters   the function parameters
      * @param body the function body
      */
-    FunctionNode(String id, ParameterListNode parameters, AST<?> body) {
-        super(id);
-        childs().add(parameters);
-        childs().add(body);
-    }
-    FunctionNode(AST<String> id, AST<String> para, AST<?> body) {
+    AST<String> functionName;
+    List<AST<String>> parameterList;
+
+/*    FunctionNode(AST<String> id, AST<String> para, AST<?> body) {
         super(id.toString());
         childs().add(para);
         childs().add(body);
+    }*/
+    FunctionNode(AST<String> id, List<AST<String>> plist, AST<?> body) {
+        super(id.toString());
+        childs().add(body);
+        functionName = id;
+        parameterList = plist;
+
     }
     /**
      * (non-Javadoc)
@@ -59,7 +64,7 @@ public class FunctionNode extends AstNode<String> {
      */
     @SuppressWarnings("unchecked")
     public final String id() {
-        return data();
+        return functionName.toString();
     }
 
     /**
@@ -71,9 +76,10 @@ public class FunctionNode extends AstNode<String> {
         return childs().get(childs().size()-1);
     }
 
-    public final AST<String> parameters(){
-        return  (AST<String>) childs().get(0);
+    public final List<AST<String>> parameters(){
+        return  parameterList;
     }
+
     //public final ParameterListNode parameters(){
      //   return (ParameterListNode) childs().get(0);
     //}

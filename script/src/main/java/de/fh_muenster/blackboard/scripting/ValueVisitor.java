@@ -137,13 +137,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		double value = n.body().accept(this);
 		return value;
 	}
-
-
-
-	public Double visit(ParameterListNode n) {
-		throw new IllegalArgumentException("Function Node not implemented yet");
-	}
-
 	/**
 	 * (non-Javadoc)
 	 * 
@@ -160,6 +153,11 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		}else {
 			return m;
 		}
+	}
+	@Override
+	public Double visit(FunctionCallNode n) {
+		double ret= 0;
+		throw new IllegalArgumentException("not implemented yet");
 	}
 
 }

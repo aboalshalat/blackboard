@@ -22,6 +22,8 @@ package de.fh_muenster.blackboard.scripting;
 import de.fh_muenster.blackboard.Blackboard;
 import de.fh_muenster.blackboard.KnowledgeSource;
 
+import java.util.List;
+
 /**
  * A script parser as KnowledgeSource to create an AST.
  */
@@ -160,7 +162,7 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			throw new IllegalArgumentException("unknown node");
 		}
 	}
-	protected  AST<?> node(AST<String> fname, AST<String> parameter, AST<?> expr){
+	protected  AST<?> node(AST<String> fname, List<AST<String>> parameter, AST<?> expr){
 		return new FunctionNode(fname, parameter, expr);
 	}
 	/**
@@ -188,6 +190,14 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			throw new IllegalArgumentException("unknown operation: " + s);
 		}
 	}
-
+	/**
+	 * Factory method to create an FunctionCall AST.
+	 *
+	 * @param v value
+	 * @return AST
+	 */
+	protected AST<?> node(AST<String> fname, List<AST<?>> values){
+		return new FunctionCallNode(fname, values);
+	}
 
 }

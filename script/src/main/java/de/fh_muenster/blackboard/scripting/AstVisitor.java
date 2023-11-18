@@ -89,9 +89,10 @@ public interface AstVisitor<V> extends KnowledgeSource<AST<?>, V> {
 	 */
 	V visit(FunctionNode n);
 	/**
-	 * visit a ParameterNode
+	 * visit a FunctioncallNode
 	 *
 	 * @param n node to visit
 	 * @return V value
 	 */
+	V visit(FunctionCallNode n);
 }

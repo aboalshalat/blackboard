@@ -14,20 +14,28 @@ public class FunctionVisitor{
         // saves the values
         //
         //List<String> parameterList = n.parameters().parameters();
-        List<String> parameterList = new ArrayList<>();
+        List<AST<String>> paraAstList = n.parameters();
+        List<String> parameterList = new ArrayList<String>();
+        for (AST<String> a : paraAstList){
+            parameterList.add(a.data());
+        }
+
+        ValueVisitor visitor = new ValueVisitor();
         // lambda Expression to return the function
-     return values -> {
-         if (values.length != parameterList.size()){
-             throw new IllegalArgumentException("The Function inputs does not match with the parameters");
-         }
-         // saves the AssignNodes in the list
-         for(int i = 0; i < values.length; ++i){
-             Label variableName = new Label(parameterList.get(i));
-             DoubleValue valueOfFunctionInput = new DoubleValue(values[i]);
-             AssignNode assignNode = new AssignNode(variableName, valueOfFunctionInput);
-             n.childs().add(0,assignNode);
-         }
-            return null;
+        return values -> {
+            if (values.length != parameterList.size()) {
+                throw new IllegalArgumentException("The Function inputs does not match with the parameters");
+            }
+            // saves the AssignNodes in the list
+            for (int i = 0; i < values.length; ++i) {
+                Label variableName = new Label(parameterList.get(i));
+                DoubleValue valueOfFunctionInput = new DoubleValue(values[i]);
+                AssignNode assignNode = new AssignNode(variableName, valueOfFunctionInput);
+                n.childs().add(0, assignNode);
+            }
+            double value = visitor.visit(n);
+            return value;
         };
     }
+
 }
