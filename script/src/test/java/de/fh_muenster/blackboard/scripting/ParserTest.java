@@ -351,7 +351,18 @@ class ParserTest {
 		}
 		assertNotNull(ast);
 	}
-
+	@Test
+	@Timeout(2)
+	void testFunctionComposition(){
+		String task = "f(x,y) = 20x+ y; g(x) = 400x ;f(1,g(20))";
+		AST<?> ast = parser.solve(blackboard, task);
+		if (ast == null){
+			System.out.println("Ist null");
+		}else{
+			System.out.printf("testFirstFunctionCall: %s %n", ast);
+		}
+		assertNotNull(ast);
+	}
 
 	
 	

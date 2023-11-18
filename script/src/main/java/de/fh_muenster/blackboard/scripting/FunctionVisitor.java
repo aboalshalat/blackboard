@@ -33,7 +33,7 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
         // lambda Expression to return the function
         Function<double[],Double> func = values -> {
             if (values.length != parameterList.size()) {
-                throw new IllegalArgumentException("The Function inputs does not match with the parameters");
+                throw new IllegalArgumentException("#args");
             }
             // saves the AssignNodes in the list
             for (int i = 0; i < values.length; ++i) {
@@ -51,7 +51,7 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
         if (functions.containsKey(fName)){
             return functions.get(fName);
         }
-        throw (new IllegalArgumentException("Functionname not in the Map"));
+        throw (new IllegalArgumentException("unknown function"));
     }
 
     @Override
