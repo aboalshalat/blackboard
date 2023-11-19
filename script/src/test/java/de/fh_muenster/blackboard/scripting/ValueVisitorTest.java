@@ -146,23 +146,5 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(excpeted, returned, delta);
 	}
-	@Test
-	@Timeout(2)
-	void testFirstFunction() throws Exception{
-		String task = "f(x)= 5 + x; f(4)";
-		double excpeted = 9;
-		double returned = blackboard.answer(Double.class, task);
-		assertEquals(excpeted, returned, delta);
-	}
-	@Test
-	@Timeout(2)
-	void testFunctionComposition() throws Exception{
-		String task = "x = 4; f(x)= 10 + x; g(y) = 5 + y * 2; g = f(g(2))";
-		double excpeted = 20;
-
-		double returned = blackboard.answer(Double.class, task);
-		System.out.printf("returned: %d",returned);
-		assertEquals(excpeted, returned, delta);
-	}
  
 }

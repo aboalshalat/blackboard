@@ -89,10 +89,87 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
         return null;
     }
 
+    public void isFunctionCallValid (double[] values, int count){
+        if( values.length != count){
+            throw new IllegalArgumentException("#args");
+        }
+    }
 
     @Override
     public Function<double[], Double> visit(FunctionCallNode n) {
         //TODO Add the missing Default Functions
+        // test sin
+/*        ArrayList<AST<String> > params = new ArrayList<AST<String>>();
+        params.add(new Label("x"));
+        PlusNode p =new PlusNode(new DoubleValue(10d), new Label("x"));
+        FunctionNode sin = new FunctionNode(new Label("sin"),params,p);*/
+
+
+        switch (n.functionName().toString()) {
+
+            case "pow":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 2);
+                    // complex Power
+                    if (doubles[0] < 0 && (doubles[1] < 1 || doubles[1] > -1)) {
+                        throw new IllegalArgumentException("Complex Power");
+                    }
+                    return Math.pow(doubles[0], doubles[1]);
+                };
+
+            case "exp":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    return Math.exp(doubles[0]);
+                };
+
+            case "sin":
+
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    return Math.sin(doubles[0]);
+                };
+
+
+            case "cos":
+
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    return Math.cos(doubles[0]);
+                };
+
+            case "asin":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    return Math.asin(doubles[0]);
+                };
+
+
+            case "acos":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    return Math.acos(doubles[0]);
+                };
+
+            case "ln":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    if (doubles[0] <= 0) {
+                        throw new IllegalArgumentException("Illegal ln call");
+                    }
+                    return Math.log(doubles[0]);
+                };
+
+            case "lb":
+                return doubles -> {
+                    isFunctionCallValid(doubles, 1);
+                    if (doubles[0] <= 0) {
+                        throw new IllegalArgumentException("Illegal ln call");
+                    }
+                    return Math.log(doubles[0]) / Math.log(2);
+                };
+
+        }
         return findFunction(n.functionName());
     }
 }

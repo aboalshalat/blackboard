@@ -123,22 +123,11 @@ protected AST<?> statement(): {
   AST<?> n=null, m = null; }
 {
   (
-  (LOOKAHEAD(4) n = function() |LOOKAHEAD(3) n = assignment()| LOOKAHEAD(2) n = expr()) (<SEMI>)?)*
+  (LOOKAHEAD(5) n = function() |LOOKAHEAD(2) n = assignment()| n = expr()) (<SEMI>)?)*
   <EOF>
   {
     return n;
   }
-}
-// not neeeded
-protected AST<?> para(): {
-AST<String> paraStrings = null; AST<?> n = null;}
-    { (paraStrings = id()
-     {
-        //n = node(paraStrings);
-        } )
-    {
-    return n;
-    }
 }
 
 protected AST<?> functionCall(): {
@@ -155,8 +144,6 @@ AST<String> fname; AST<?> exp, exprs, n;
         {
            return n;
         }
-
-
 }
 
 protected AST<?> function(): {
@@ -167,7 +154,6 @@ protected AST<?> function(): {
     (fname = id() < LPARA> x=id() {plist.add(x);} (<COMMA> p = id() {plist.add(p);})*  < RPARA> < ASSIGN> e = expr()
     {
     n = node(fname, plist, e);
-    // Function Node, but there is no List
       }
     )
     {
