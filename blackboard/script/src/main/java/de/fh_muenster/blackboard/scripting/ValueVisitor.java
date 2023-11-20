@@ -147,11 +147,11 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		double m = n.left().accept(this);
 		Operation e = n.getOperation();
 		if(e == Operation.MINUS) {
-			return (-1)*m;
+			return (-1) * m;
 		}else {
 			return m;
 		}
-	}
+	} 
 	@Override
 	public Double visit(FunctionCallNode n) {
 		FunctionVisitor functionVisitor = new FunctionVisitor();

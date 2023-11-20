@@ -141,7 +141,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
     @Timeout(2)
     void testComplexPower() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "pow(-1,-2)";
+            String task = "pow(-1,0.5)";
             AST<?> ast = parser.solve(blackboard, task);
             double returned = ast.accept(visitor);
         });
