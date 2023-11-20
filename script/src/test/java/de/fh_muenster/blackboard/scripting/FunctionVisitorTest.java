@@ -19,17 +19,6 @@ public class FunctionVisitorTest extends ValueVisitorTest {
     // fix negative Number
     @Test
     @Timeout(2)
-    void testNegativeNumbercall() throws Exception {
-        String task = "f(x)=x*3; x=f(-2);";
-        AST<?> ast = parser.solve(blackboard, task);
-        assertNotNull(ast, "ast is null");
-        double returned = ast.accept(visitor);
-        double expected = -6;
-        assertEquals(expected, returned, delta);
-    }
-
-    @Test
-    @Timeout(2)
     void testFunctionComposition() throws Exception {
         String task = "f(x)=3*x; g(x) = x^2; f(g(3));";
         AST<?> ast = parser.solve(blackboard, task);
@@ -38,6 +27,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         double expected = 27;
         assertEquals(expected, returned, delta);
     }
+
     @Test
     @Timeout(2)
     void testComposition2() throws Exception {
@@ -49,7 +39,6 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         assertEquals(expected, returned, delta);
     }
     //TODO Add Functionallity for negativeFunction
-
     @Test
     @Timeout(2)
     void testNegativeFuction() throws Exception {
@@ -60,6 +49,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         double expected = -1;
         assertEquals(expected, returned, delta);
     }
+
     @Test
     @Timeout(2)
     void testComposition4() throws Exception {
@@ -89,6 +79,43 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         double expected = 60;
         assertEquals(expected, returned, delta);
     }
+    @Test
+    @Timeout(2)
+    void testRecursiveFunction() throws Exception{
+        String task = "sin(sin(sin(sin(0))))";
+        AST<?>  ast= parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 0;
+        assertEquals(expected, returned, delta);
+    }
+    @Test
+    @Timeout(2)
+    void testRecursiveFunc() throws Exception{
+        String task = "f(x,y)=y+x^2^2*(x+y); g(x,y,z)=f(x, y)+z; g(2,3,1)";
+        AST<?>  ast= parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 84;
+        assertEquals(expected, returned, delta);
+    }
+
+    @Test
+    @Timeout(2)
+    void testVaribleReassign() throws Exception{
+        String task = "f(x)= 10^x; x = 3; f(x);";
+        AST<?>  ast= parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 1000;
+        assertEquals(expected, returned, delta);
+    }
+    @Test
+    @Timeout(2)
+    void testFunctionReassign() throws Exception{
+        String task = "f(x)= 10^x; f(x) = sin(x); f(0);";
+        AST<?>  ast= parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 0;
+        assertEquals(expected, returned, delta);
+    }
     // direct Call not working
     @Test
     @Timeout(2)
@@ -99,7 +126,6 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         double expected = 8;
         assertEquals(expected, returned, delta);
     }
-
     @Test
     @Timeout(2)
     void testNegativePower() throws Exception{
@@ -109,6 +135,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
             double expected = 0.25;
             assertEquals(expected, returned, delta);
     }
+
     // expected invald
     @Test
     @Timeout(2)
@@ -119,6 +146,16 @@ public class FunctionVisitorTest extends ValueVisitorTest {
             double returned = ast.accept(visitor);
         });
     }
+    @Test
+    @Timeout(2)
+    void testUndefinedPower() throws Exception {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            String task = "pow(0,0)";
+            AST<?> ast = parser.solve(blackboard, task);
+            double returned = ast.accept(visitor);
+        });
+    }
+
 
     @Test
     @Timeout(2)
@@ -132,7 +169,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
 
     @Test
     @Timeout(2)
-    void testLB() throws Exception {
+    void testLb() throws Exception {
         String task = "lb(2)";
         double expected = 1;
         AST<?> ast = parser.solve(blackboard, task);
@@ -140,6 +177,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         assertEquals(expected, returned,delta);
 
     }
+
     @Test
     @Timeout(2)
     void testInvalidCall() throws Exception {
@@ -153,6 +191,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         });
     }
     @Test
+    @Timeout(2)
     void testInvalidSinCall() throws Exception {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             String task = "sin(1,2)";
@@ -160,15 +199,27 @@ public class FunctionVisitorTest extends ValueVisitorTest {
             double returned = ast.accept(visitor);
         });
     }
+
     //TODO Add Functionallity
+
     @Test
+    @Timeout(2)
     void testInvalidFunction() throws Exception {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "f(x) = 100x f(10)";
+            String task = "n(x) = 100x + n(10)";
             AST<?> ast = parser.solve(blackboard, task);
             double returned = ast.accept(visitor);
         });
     }
 
-
+    @Test
+    @Timeout(2)
+    void testNegativeNumbercall() throws Exception {
+        String task = "f(x)=x*3; x=f(-2);";
+        AST<?> ast = parser.solve(blackboard, task);
+        assertNotNull(ast, "ast is null");
+        double returned = ast.accept(visitor);
+        double expected = -6;
+        assertEquals(expected, returned, delta);
+    }
 }

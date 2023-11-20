@@ -29,9 +29,7 @@ import org.junit.jupiter.api.Timeout;
 
 import de.fh_muenster.blackboard.Blackboard;
 
-/**
- * Very basic simple script parser test.
- */
+
 class ValueVisitorTest {
 	double delta = 1.E-14;
 	Blackboard blackboard;

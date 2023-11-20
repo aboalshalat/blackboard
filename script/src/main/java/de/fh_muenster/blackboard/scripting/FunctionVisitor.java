@@ -111,8 +111,10 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
                 return doubles -> {
                     isFunctionCallValid(doubles, 2);
                     // complex Power
-                    if (doubles[0] < 0 && (doubles[1] < 1 || doubles[1] > -1)) {
+                    if (doubles[0] < 0 && (doubles[1] < 1 || doubles[1] > -1) ) {
                         throw new IllegalArgumentException("Complex Power");
+                    } else if (doubles[0] == 0 && doubles[1] == 0) {
+                        throw new IllegalArgumentException("Invalid Power 0^0");
                     }
                     return Math.pow(doubles[0], doubles[1]);
                 };
@@ -124,7 +126,6 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
                 };
 
             case "sin":
-
                 return doubles -> {
                     isFunctionCallValid(doubles, 1);
                     return Math.sin(doubles[0]);
@@ -132,7 +133,6 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
 
 
             case "cos":
-
                 return doubles -> {
                     isFunctionCallValid(doubles, 1);
                     return Math.cos(doubles[0]);
