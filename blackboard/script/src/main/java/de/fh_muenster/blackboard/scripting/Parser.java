@@ -21,6 +21,7 @@ package de.fh_muenster.blackboard.scripting;
 
 import de.fh_muenster.blackboard.Blackboard;
 import de.fh_muenster.blackboard.KnowledgeSource;
+import java.util.List;
 
 /**
  * A script parser as KnowledgeSource to create an AST.
@@ -146,7 +147,7 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 	 * 
 	 * @param term  the value
 	 * @param sign	the sign (+|-)
-	 * @return AS
+	 * @return AST
 	 */
 	protected AST<?> node(AST<?> term, String sign) {
 		switch(sign) {
@@ -164,7 +165,9 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 	/**
 	 * Factory method to create an arithmetic operation AST.
 	 * 
-	 * @param v value
+	 * @param ls leftSide of the term
+	 * @param s the operation
+	 * @param rs the rightSide of the term
 	 * @return AST
 	 */
 	protected AST<?> node(AST<?> ls, String s, AST<?> rs) {
@@ -185,5 +188,26 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 		default:
 			throw new IllegalArgumentException("unknown operation: " + s);
 		}
+	}
+	
+	/**
+	 * Factory method to create an Function AST.
+	 * 
+	 * @param v value
+	 * @return AST
+	 */
+	protected AST<?> node(AST<String> fName, List<AST<String>> params, AST<?> body){
+		return new FunctionNode(fName, params, body);
+	}
+	
+	/**
+	 * Factory method to create an FunctionCall AST.
+	 * 
+	 * @param fName Function Name
+	 * @param variables could be expressions
+	 * @return AST
+	 */
+	protected AST<?> node(AST<String> fName, List<AST<?>> variables){
+		return new FunctionCallNode(fName, variables);
 	}
 }

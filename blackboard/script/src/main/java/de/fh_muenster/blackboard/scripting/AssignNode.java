@@ -33,14 +33,10 @@ public class AssignNode extends AbstractBinaryNode<String> {
 	AssignNode(AST<String> id, AST<?> expr) {
 		super(id, "=", expr);
 		if (!ValueVisitor.mapstack.containsKey(id.data())){
-			//	valueVisitor.vars.put(id.data(),expr);
 			ValueVisitor.mapstack.put(id.data(),new Stack<>());
 		}
 		ValueVisitor.mapstack.get(id().data()).push(expr);
-		/*else{
-			ValueVisitor.previousvars.put(id.data(),ValueVisitor.vars.get(id.data()));
-			ValueVisitor.vars.put(id.data(),expr);
-		}*/
+	
 	}
 
 	/**

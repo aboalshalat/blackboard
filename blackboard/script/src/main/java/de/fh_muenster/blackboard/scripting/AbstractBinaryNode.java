@@ -48,6 +48,7 @@ abstract class AbstractBinaryNode<D> extends AstNode<D> {
 		super.childs().add(mhs);
 		mhs.setParent(this);
 	}
+	
 	/**
 	 * (non-Javadoc)
 	 * 

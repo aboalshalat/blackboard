@@ -80,4 +80,20 @@ public interface AstVisitor<V> extends KnowledgeSource<AST<?>, V> {
 	 * @return V value
 	 */
 	V visit(BracketNode n);
+	
+	/**
+	 * visit a FunctionNode
+	 * 
+	 * @param n node to visit
+	 * @return V value
+	 */
+	V visit(FunctionNode n);
+	
+	/**
+	 * visit a FunctionCallNode
+	 * 
+	 * @param n node to visit
+	 * @return V value
+	 */
+	V visit(FunctionCallNode n);
 }

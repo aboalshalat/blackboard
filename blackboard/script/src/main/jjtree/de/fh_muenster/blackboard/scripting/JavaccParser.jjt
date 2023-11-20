@@ -115,49 +115,67 @@ TOKEN : {  < DIVIDE: "/" > }
 TOKEN : {  < POWER : "^" | "**" > }  
 TOKEN : {  < LPARA : "(" > }  
 TOKEN : {  < RPARA : ")" > }
-TOKEN : {  < COMA : "," > }
+TOKEN : {  < COMMA : "," > }
 
 
 /** statement. */
 protected AST<?> statement(): {
-  AST<?> n=null;}
+  AST<?> n=null, m = null; }
 {
-  (   // TODO functions are missing
-    (  LOOKAHEAD(3) n = assignment()| LOOKAHEAD(2) n = expr())(< SEMI >)?)*
-    <EOF>
+  (
+  (LOOKAHEAD(5) n = function() |LOOKAHEAD(2) n = assignment()| n = expr()) (<SEMI>)?)*
+  <EOF>
   {
     return n;
   }
 }
 
-/*Function trying to define a function */
-protected AST<?> function(): {
-  AST< ?> n = null , e = null; AST<STRING> id, v; Toekn s = null; }
-  {
-    (id = id() < LPARA> v= id()  < RPARA> < ASSIGN> e = expr()
+protected AST<?> functionCall(): {
+List<AST<?>> expressionList = new ArrayList<AST<?>>();
+AST<String> fname; AST<?> exp, exprs, n;
+}
     {
-      n = node(f, v, e);
+    //Functioncall, via Functionname, values, exprs
+        (fname = id() <LPARA> exp = expr() {expressionList.add(exp);} (<COMMA> exprs = expr() {expressionList.add(exprs);})* <RPARA>
+            {
+             n = node(fname, expressionList);
+            }
+            )
+        {
+           return n;
+        }
+}
+
+protected AST<?> function(): {
+  AST< ?> n = null, e = null; AST<String> fname, p, x;
+  List<AST<String>> plist = new ArrayList<AST<String>>();
+  }
+  {
+    (fname = id() < LPARA> x=id() {plist.add(x);} (<COMMA> p = id() {plist.add(p);})*  < RPARA> < ASSIGN> e = expr()
+    {
+    n = node(fname, plist, e);
       }
     )
     {
       return n;
-      }     
+      }
+
 }
 
 
 /** assignment. */
 protected AST<?> assignment(): {
-  AST<?> n=null, m = null; AST<String> id; Token s = null;}
+  AST<?> n=null, m = null;  AST<String> id;}
 {
   (id = id() < ASSIGN > m = expr()
   	{
    	 n = node(id,m);
-  	}
-)
+  	})
   {
     return n;
   }
 }
+
 
 
 /** additive expression. */
@@ -199,7 +217,7 @@ protected AST<?> power(): {
   AST<?> n=null, m = null;
   Token op=null;}
 { 
-  ( n = factor() 
+  ( n = leaf()
       (   (op= <POWER>) m=power()
           {
               n = node(n,op.image,m);
@@ -215,8 +233,7 @@ protected AST<?> power(): {
 protected AST<?> factor(): {
   AST<?> n=null;Token s = null;}
 {
-  ( <LPARA> n=expr() s = <RPARA>  
-  | n = leaf()
+  ( <LPARA> n=expr() s = <RPARA>
   )
    {
      if(s != null) {
@@ -235,7 +252,8 @@ protected AST<?> leaf(): {
   Token op=null, s = null;}
 {
   (s = <PLUS > | s = < MINUS>)?
-  ( n = id()
+  ( n = factor()
+  | (LOOKAHEAD(2) n = functionCall() | n = id())
   | n = integer()
   | n = floating()
   ) 

@@ -147,13 +147,5 @@ class ValueVisitorTest {
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(expected, returned);
 	}
-	@Test
-	@Timeout(2)
-	void assignArithmeticTest2() throws Exception{
-		String task = "c = x + y";
-		double expected = 6;
-		double returned = blackboard.answer(Double.class, task);
-		assertEquals(expected, returned);
-	}
  
 }

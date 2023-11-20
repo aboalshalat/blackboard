@@ -20,13 +20,17 @@
 package de.fh_muenster.blackboard.scripting;
 import java.lang.Math;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Stack;
+import java.util.function.Function;
+
 /**
  * 
  */
 public class ValueVisitor extends AbstractAstVisitor<Double> {
-	public static Map<String,Stack<AST<?>>> mapstack = new HashMap<>();
+	public static Map<String, Stack<AST<?>>> mapstack = new HashMap<>();
+
 	/**
 	 * (non-Javadoc)
 	 * 
@@ -86,7 +90,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			}
 			ret = Math.pow(ls, rs);
 			break;
-		// TODO rest of the operations missing
 		default:
 			throw new IllegalArgumentException("unkown operation: " + op);
 		}
@@ -100,7 +103,9 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override 
 	public Double visit(AssignNode n) {
-		return n.right().accept(this);
+		double value = n.right().accept(this);
+		System.out.format("Value Visitor Return: = %f", value);
+		return value;
 		
 	}
 
@@ -110,7 +115,7 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
 	 */
 	@Override
-	public Double visit(Label n) throws IllegalArgumentException{
+	public Double visit(Label n) {
 		try {
 			AST<?> value= mapstack.get(n.data()).pop();
 			if (value.data() instanceof Double || value.data() instanceof Long)
@@ -126,6 +131,11 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	public Double visit(BracketNode b) {
 		return b.left().accept(this);
 		}
+
+	@Override
+	public Double visit(FunctionNode n) {
+		return n.body().accept(this);
+	}
 	/**
 	 * (non-Javadoc)
 	 * 
@@ -134,7 +144,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override
 	public Double visit(SignNode n) {
-		double ret = 0;
 		double m = n.left().accept(this);
 		Operation e = n.getOperation();
 		if(e == Operation.MINUS) {
@@ -142,6 +151,19 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		}else {
 			return m;
 		}
+	}
+	@Override
+	public Double visit(FunctionCallNode n) {
+		FunctionVisitor functionVisitor = new FunctionVisitor();
+		Function<double[],Double> function = functionVisitor.visit(n);
+
+		List<AST<?>> values = n.values();
+		double[] args = new double[values.size()];
+
+		for (int i = 0; i < args.length ; i++) {
+			args[i] = values.get(i).accept(this);
+		}
+		return function.apply(args);
 	}
 
 }
