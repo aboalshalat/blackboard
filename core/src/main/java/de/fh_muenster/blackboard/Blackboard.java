@@ -83,6 +83,10 @@ public interface Blackboard {
 		Collection<?> answers = answers(task);
 		log("task answers:%s  => %s", task, answers);
 		for (Object answer : answers) {
+			// TODO
+			if(answer == null){
+				continue;
+			}
 			if (type.isAssignableFrom(answer.getClass())) {
 				return type.cast(answer);
 			}

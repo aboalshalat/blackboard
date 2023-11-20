@@ -32,7 +32,6 @@ abstract class AbstractAstVisitor<T> implements AstVisitor<T> {
 		Blackboard blackboard = Blackboard.getInstance();
 		blackboard.register(this);
 	}
-
 	/**
 	 * (non-Javadoc)
 	 *

@@ -68,7 +68,6 @@ public class FunctionNode extends AstNode<String> {
     public final String id() {
         return functionName.toString();
     }
-
     /**
      * Get the right AST with the assignment expression.
      *

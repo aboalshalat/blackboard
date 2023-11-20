@@ -104,7 +104,6 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	@Override 
 	public Double visit(AssignNode n) {
 		double value = n.right().accept(this);
-
 		System.out.format("Value Visitor Return: = %f", value);
 		return value;
 		

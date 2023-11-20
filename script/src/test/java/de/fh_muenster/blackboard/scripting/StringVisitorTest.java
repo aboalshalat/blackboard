@@ -33,6 +33,7 @@ import de.fh_muenster.blackboard.Blackboard;
 /**
  * Very basic simple script parser test.
  */
+
 class StringVisitorTest {
 	Blackboard blackboard;
 	Parser parser;
