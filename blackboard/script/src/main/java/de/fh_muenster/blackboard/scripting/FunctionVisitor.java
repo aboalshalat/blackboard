@@ -10,16 +10,17 @@ import java.util.function.Function;
 
 public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double>>{
     public static Map<String, Function<double[],Double>> functions = new HashMap<>();
+    ValueVisitor vl = new ValueVisitor();
     public FunctionVisitor() {
         super();
         // register as Knowledge Source
-        Blackboard blackboard = Blackboard.getInstance();
+         Blackboard blackboard = Blackboard.getInstance();
         blackboard.register(this);
     }
 
+
     public Function<double[],Double> visit (FunctionNode n) {
         // saves the values
-        //
         //List<String> parameterList = n.parameters().parameters();
         List<AST<String>> paraAstList = n.parameters();
         List<String> parameterList = new ArrayList<String>();
@@ -57,22 +58,26 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
 
     @Override
     public Function<double[], Double> visit(LongValue n) {
-        throw new IllegalArgumentException("LongValue not visible by FunctionVisitor");
+        //throw new IllegalArgumentException("LongValue not visible by FunctionVisitor");
+        return null;
     }
 
     @Override
     public Function<double[], Double> visit(DoubleValue n) {
-        throw new IllegalArgumentException("DoubleValue not visible by FunctionVisitor");
+        //throw new IllegalArgumentException("DoubleValue not visible by FunctionVisitor");
+        return null;
     }
 
     @Override
     public Function<double[], Double> visit(Label n) {
-        throw new IllegalArgumentException("Label not visible by FunctionVisitor");
+        return null;
     }
 
     @Override
     public Function<double[], Double> visit(OperationNode n) {
-        throw new IllegalArgumentException("OperationNode not visible by FunctionVisitor");
+        //return n.accept(this);
+        return null;
+
     }
 
     @Override
@@ -82,12 +87,14 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
 
     @Override
     public Function<double[], Double> visit(SignNode n) {
-        throw new IllegalArgumentException("SignNode not visible by FunctionVisitor");
+        //throw new IllegalArgumentException("SignNode not visible by FunctionVisitor");
+        return null;
     }
 
     @Override
     public Function<double[], Double> visit(BracketNode n) {
-        throw new IllegalArgumentException("BracketNode not visible by FunctionVisitor");
+        //throw new IllegalArgumentException("BracketNode not visible by FunctionVisitor");
+        return null;
     }
 
     public void isFunctionCallValid (double[] values, int count){
