@@ -19,10 +19,7 @@
  */
 package de.fh_muenster.blackboard.scripting;
 import java.lang.Math;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Stack;
+import java.util.*;
 import java.util.function.Function;
 
 /**
@@ -154,6 +151,7 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	}
 	@Override
 	public Double visit(FunctionCallNode n) {
+		String error;
 		FunctionVisitor functionVisitor = new FunctionVisitor();
 		Function<double[],Double> function = functionVisitor.visit(n);
 
@@ -163,7 +161,12 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		for (int i = 0; i < args.length ; i++) {
 			args[i] = values.get(i).accept(this);
 		}
-		return function.apply(args);
-	}
+		double result = function.apply(args);
 
+		if(Double.isNaN(result)){
+			error = String.format("%s has an illegal input of %s",n.functionName(), Arrays.toString(args));
+			throw new IllegalArgumentException(error);
+		}
+		return result;
+	}
 }

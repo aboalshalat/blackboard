@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Timeout;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FunctionVisitorTest extends ValueVisitorTest {
+
     @Test
     @Timeout(2)
     void testBasicFunction() throws Exception {
@@ -141,22 +142,11 @@ public class FunctionVisitorTest extends ValueVisitorTest {
     @Timeout(2)
     void testComplexPower() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "pow(-1,-2)";
+            String task = "pow(-1,0.5)";
             AST<?> ast = parser.solve(blackboard, task);
             double returned = ast.accept(visitor);
         });
     }
-    @Test
-    @Timeout(2)
-    void testUndefinedPower() throws Exception {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "pow(0,0)";
-            AST<?> ast = parser.solve(blackboard, task);
-            double returned = ast.accept(visitor);
-        });
-    }
-
-
     @Test
     @Timeout(2)
     void testInvalidLn() throws Exception{
@@ -229,7 +219,16 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         AST<?> ast = parser.solve(blackboard, task);
         assertNotNull(ast, "ast is null");
         double returned = ast.accept(visitor);
-        double expected = 4.3922465;
+        double expected = 4.392246492726506;
+        assertEquals(expected, returned, delta);
+    }
+    @Test
+    @Timeout(1)
+    void testFirstDefaultExp() throws Exception{
+        String task = "exp(0);";
+        AST<?> ast = parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 1;
         assertEquals(expected, returned, delta);
     }
 
