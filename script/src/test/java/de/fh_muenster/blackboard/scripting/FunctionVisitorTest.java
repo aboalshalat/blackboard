@@ -196,7 +196,7 @@ public class FunctionVisitorTest extends ValueVisitorTest {
     @Timeout(2)
     void testInvalidFunction() throws Exception {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "n(x) = 20; n(x) = 100x + n(10); n(10)";
+            String task = "n(x) = 100x + n(10); n(10)";
             AST<?> ast = parser.solve(blackboard, task);
             double returned = ast.accept(visitor);
         });
@@ -226,6 +226,16 @@ public class FunctionVisitorTest extends ValueVisitorTest {
     @Timeout(1)
     void testFirstDefaultExp() throws Exception{
         String task = "exp(0);";
+        AST<?> ast = parser.solve(blackboard, task);
+        double returned = ast.accept(visitor);
+        double expected = 1;
+        assertEquals(expected, returned, delta);
+    }
+
+    @Test
+    @Timeout(1)
+    void  testFunctionDefinition() throws Exception{
+        String task = "sin'(x)=cos(x); sin'(0);";
         AST<?> ast = parser.solve(blackboard, task);
         double returned = ast.accept(visitor);
         double expected = 1;

@@ -101,7 +101,7 @@ TOKEN : /* IDENTIFIERS */
 {
   < IDENTIFIER: <LETTER> (<LETTER>|<DIGIT>)* >
 |
-  < #LETTER: ["_","a"-"z","A"-"Z"] >
+  < #LETTER: ["_","a"-"z","A"-"Z", "'"] >
 |
   < #DIGIT: ["0"-"9"] >
 }
@@ -116,6 +116,7 @@ TOKEN : {  < POWER : "^" | "**" > }
 TOKEN : {  < LPARA : "(" > }  
 TOKEN : {  < RPARA : ")" > }
 TOKEN : {  < COMMA : "," > }
+TOKEN : {  < PRIME : "'" > }
 
 
 /** statement. */
@@ -159,9 +160,7 @@ protected AST<?> function(): {
     {
       return n;
       }
-
 }
-
 
 /** assignment. */
 protected AST<?> assignment(): {

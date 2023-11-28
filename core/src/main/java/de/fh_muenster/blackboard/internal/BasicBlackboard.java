@@ -21,13 +21,7 @@ package de.fh_muenster.blackboard.internal;
 
 import static de.fh_muenster.blackboard.Blackboard.log;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 
@@ -39,7 +33,7 @@ import de.fh_muenster.blackboard.KnowledgeSource;
  */
 public final class BasicBlackboard implements Blackboard {
 	private static final BasicBlackboard INSTANCE = new BasicBlackboard();
-	private static final Set<KnowledgeSource<?, ?>> SOLVERS = new HashSet<>();
+	private static final Set<KnowledgeSource<?, ?>> SOLVERS = new LinkedHashSet<>();
 	private static final Map<Object, CompletingFuture> TASKS = new HashMap<>();
 
 	/**

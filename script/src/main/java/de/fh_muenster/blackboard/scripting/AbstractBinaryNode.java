@@ -28,8 +28,9 @@ import java.util.List;
 abstract class AbstractBinaryNode<D> extends AstNode<D> {
 
 	/**
-	 * @param id   of the variable to the left
-	 * @param expr expression of the right side
+	 * @param lhs   the Expression on the left side
+	 * @param data expression of the right side
+	 * @param rhs expression of the right side
 	 */
 	AbstractBinaryNode(AST<?> lhs, D data, AST<?> rhs) {
 		super(null, data);
@@ -40,8 +41,8 @@ abstract class AbstractBinaryNode<D> extends AstNode<D> {
 	}
 
 	/**
-	 * @param id   of the variable to the left
-	 * @param used for signed nodes. like -5
+	 * @param mhs   of the variable to the left
+	 * @param data for signed nodes. like -5
 	 */
 	AbstractBinaryNode(AST<?> mhs, D data) {
 		super(null, data);
