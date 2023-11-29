@@ -23,8 +23,11 @@ package de.fh_muenster.blackboard.scripting;
  * Plus operation node
  */
 public class DivideNode extends OperationNode {
+	AST<?> left, right;
 	DivideNode(AST<?> left, AST<?> right) {
 		super(left, Operation.DIVIDE, right);
+		this.left = left;
+		this.right = right;
 	}
 
 	/**

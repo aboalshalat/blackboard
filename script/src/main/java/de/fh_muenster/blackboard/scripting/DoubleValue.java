@@ -23,6 +23,7 @@ package de.fh_muenster.blackboard.scripting;
  * Double as AST label.
  */
 public final class DoubleValue extends Value<Double> {
+	Double v;
 	DoubleValue(Double v) {
 		this(null, v);
 	}
@@ -31,6 +32,9 @@ public final class DoubleValue extends Value<Double> {
 		super(p, v);
 	}
 
+	public double getDouble(){
+		return v;
+	}
 	/**
 	 * (non-Javadoc)
 	 * 

@@ -104,7 +104,7 @@ abstract class AstNode<T> implements AST<T> {
 	 * @see java.lang.Object#equals(java.lang.Object)
 	 */
 	@Override
-	public final boolean equals(final Object obj) {
+	public boolean equals(final Object obj) {
 		boolean ret = false;
 		if (obj instanceof AstNode<?> that) {
 			ret = (null == parent) ? (null == that.parent) : parent.equals(that.parent);

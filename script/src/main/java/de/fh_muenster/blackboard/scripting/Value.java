@@ -28,6 +28,6 @@ abstract sealed class Value<T extends Number> extends AstNode<T> permits LongVal
 	}
 	Value(AST<?> p, T v) {
 		super(p,v);
-	}    	
+	}
 
 }

@@ -18,13 +18,14 @@
  *
  */
 package de.fh_muenster.blackboard.scripting;
-
 /**
  * String as AST label.
  */
 public class Label extends AstNode<String> {
+	private String labelName;
 	Label(String s) {
 		this(null, s);
+		this.labelName = s;
 	}
 
 	Label(AST<?> p, String s) {
@@ -36,9 +37,22 @@ public class Label extends AstNode<String> {
 	 * 
 	 * @see de.fh_muenster.blackboard.scripting.AST#accept(de.fh_muenster.blackboard.scripting.AstVisitor)
 	 */
+
 	@Override
 	public <V> V accept(AstVisitor<V> visitor) {
 		return visitor.visit(this);
+	}
+	@Override
+	public boolean equals(Object o){
+		if (o == null){
+			return false;
+		}
+		if (o instanceof Label) {
+			if(((Label) o).labelName.equals(this.labelName)){
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

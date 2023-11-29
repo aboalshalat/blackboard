@@ -23,12 +23,17 @@ package de.fh_muenster.blackboard.scripting;
  * Long as AST label.
  */
 public final class LongValue extends Value<Long> {
+	Long v;
 	LongValue(Long v) {
 		this(null, v);
+		this.v = v;
 	}
 
 	LongValue(AST<?> p, Long v) {
 		super(p, v);
+	}
+	public long getLong(){
+		return v;
 	}
 
 	/**
