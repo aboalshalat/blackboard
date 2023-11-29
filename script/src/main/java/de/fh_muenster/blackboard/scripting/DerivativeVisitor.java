@@ -3,6 +3,7 @@ package de.fh_muenster.blackboard.scripting;
 import de.fh_muenster.blackboard.Blackboard;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -13,6 +14,8 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
     public void initStandardDerivate() {
         derivate.put("ln", arg -> new DivideNode(new DoubleValue((double) 1), arg));
         derivate.put("exp", arg -> arg);
+        derivate.put("cos", arg -> new TimesNode (new DoubleValue ((double) -1), new FunctionCallNode (new Label( "sin"), List.of(arg))));
+        derivate.put("sin", arg -> new FunctionCallNode (new Label( "cos"), List.of(arg)));
         // TODO: 28.11.2023  add oder funcs
 
     }
@@ -99,7 +102,6 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
 
     @Override
     public FunctionNode visit(FunctionNode n) {
-
         return new FunctionNode(new Label(n.id() + "'"), n.parameters(), n.childs().get(0).accept(this));
     }
 

@@ -69,4 +69,17 @@ public class DerivativeVisitorTest {
         System.out.println(reduced);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=sin(x);"})
+    void testSin(String task) throws Exception {
+
+        AST<?> ast = parser.solve(blackboard, task);
+
+        assertNotNull(ast);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+
+        System.out.println(reduced);
+    }
+
 }
