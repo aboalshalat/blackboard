@@ -20,6 +20,9 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
         derivate.put("cos", arg -> new TimesNode (new DoubleValue ((double) -1), new FunctionCallNode (new Label( "sin"), List.of(arg))));
         derivate.put("sin", arg -> new FunctionCallNode (new Label( "cos"), List.of(arg)));
         derivate.put("tan", arg -> new DivideNode(new LongValue((long) 1),new PowerNode(new FunctionCallNode(new Label("cos"),List.of(arg)),new LongValue((long) 2))));
+        // asin
+        // acos
+        //
         // TODO: 28.11.2023  add oder funcs
 
     }
@@ -87,11 +90,11 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
         double power = 0, times = 0;
         try {
             power = exp.accept(vl);
-            times = power;
-            --power;
             if (power == 0){
                 return new DoubleValue(0d);
             }
+            times = power;
+            --power;
             return new TimesNode(new DoubleValue(times), new PowerNode(base, new DoubleValue(power)) );
         }catch (Exception e){
             AST<?> lnTerm = new TimesNode(new FunctionCallNode(new Label("ln"),List.of(base)), exp) ;

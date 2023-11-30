@@ -274,10 +274,19 @@ public class DerivativeVisitorTest {
         AST<?> reduced = returned.accept(reduceVisitor);
         System.out.println(reduced);
     }
-    //TODO Illegal ArgumentException
+//TODO add Functionallity for other Parameters
     @ParameterizedTest
-    @ValueSource(strings = {"f(x)=(-7+6x)^x;"})
-    void testcomplexerPower(String task) throws Exception {
+    @ValueSource(strings = {"f(y)=y;"})
+    void testOtherParameter(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    //TODO
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x,y)=y+x;"})
+    void testMoreThenOneParameter(String task) throws Exception {
         AST<?> ast = parser.solve(blackboard, task);
         AST<?> returned = ast.accept(visitor);
         AST<?> reduced = returned.accept(reduceVisitor);
@@ -294,5 +303,21 @@ public class DerivativeVisitorTest {
         System.out.println(reduced);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=sin(x^2);"})
+    void testChainRule(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=x^1;"})
+    void testPowerZero(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
     
 }
