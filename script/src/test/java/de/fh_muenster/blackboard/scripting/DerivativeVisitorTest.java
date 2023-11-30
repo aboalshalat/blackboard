@@ -44,29 +44,23 @@ public class DerivativeVisitorTest {
     @ParameterizedTest
     @ValueSource(strings = {"f(x)=ln(2*x);"})
     void testBasicFunction2(String task) throws Exception {
-
         AST<?> ast = parser.solve(blackboard, task);
-
         assertNotNull(ast);
         AST<?> returned = ast.accept(visitor);
         AST<?> reduced = returned.accept(reduceVisitor);
-
-
         System.out.println(reduced);
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"f(x)=x*x;"})
     void testBasicFunction3(String task) throws Exception {
-
         AST<?> ast = parser.solve(blackboard, task);
-
         assertNotNull(ast);
         AST<?> returned = ast.accept(visitor);
         AST<?> reduced = returned.accept(reduceVisitor);
-
         System.out.println(reduced);
     }
+
 
 
     @ParameterizedTest
@@ -132,6 +126,7 @@ public class DerivativeVisitorTest {
 
         System.out.println(reduced);
     }
+
 
     //TODO add functionallity for breakets
     @ParameterizedTest
@@ -222,6 +217,22 @@ public class DerivativeVisitorTest {
     }
     // test tan
     @ParameterizedTest
+    @ValueSource(strings = {"f(x)=x^(5+6);"})
+    void testExpressionsInExponent (String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=x^(-5);"})
+    void testWithNegativeExponent (String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    @ParameterizedTest
     @ValueSource(strings = {"f(x)=tan(x);"})
     void testTanDiv(String task) throws Exception {
         AST<?> ast = parser.solve(blackboard, task);
@@ -238,5 +249,41 @@ public class DerivativeVisitorTest {
         AST<?> reduced = returned.accept(reduceVisitor);
         System.out.println(reduced);
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=(5+4*x)^(5+4);"})
+    void testPowerWithExpressions(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=5^x;"})
+    void testPowerWithBase5(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=x^x;"})
+    void testxpowerx(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+
+    // TODO Differentiate  Function
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=x^sin(x);"})
+    void testPowerWithFunction(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
+
     
 }
