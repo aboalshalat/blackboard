@@ -274,6 +274,15 @@ public class DerivativeVisitorTest {
         AST<?> reduced = returned.accept(reduceVisitor);
         System.out.println(reduced);
     }
+    //TODO Illegal ArgumentException
+    @ParameterizedTest
+    @ValueSource(strings = {"f(x)=(-7+6x)^x;"})
+    void testcomplexerPower(String task) throws Exception {
+        AST<?> ast = parser.solve(blackboard, task);
+        AST<?> returned = ast.accept(visitor);
+        AST<?> reduced = returned.accept(reduceVisitor);
+        System.out.println(reduced);
+    }
 
     // TODO Differentiate  Function
     @ParameterizedTest
