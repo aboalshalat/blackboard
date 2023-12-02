@@ -26,6 +26,7 @@ import java.util.function.Function;
  * 
  */
 public class ValueVisitor extends AbstractAstVisitor<Double> {
+	public static HashMap<String, Double> previousvars = new HashMap<String, Double>();
 	public static Map<String, Stack<AST<?>>> mapstack = new HashMap<>();
 
 	/**
@@ -101,7 +102,8 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	@Override 
 	public Double visit(AssignNode n) {
 		double value = n.right().accept(this);
-		System.out.format("Value Visitor Return: = %f", value);
+		previousvars.put(n.id().data(),value);
+		//System.out.format("Value Visitor Return: = %f", value);
 		return value;
 		
 	}
@@ -111,6 +113,13 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 * 
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.Label)
 	 */
+	@Override
+	public Double visit(Label n) {
+		if (previousvars.containsKey(n.data()))
+			return previousvars.get(n.data());
+		return 0.5;
+	}
+	/*
 	@Override
 	public Double visit(Label n) {
 		try {
@@ -123,6 +132,7 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 			throw new IllegalArgumentException();
 		}
 	}
+	 */
 	
 	@Override
 	public Double visit(BracketNode b) {

@@ -1,8 +1,10 @@
 package de.fh_muenster.blackboard.scripting;
 
+import de.fh_muenster.blackboard.Blackboard;
+
 import java.util.IllegalFormatCodePointException;
 
-public class ReduceVisitor extends AbstractAstVisitor<AST<?>> {
+public class ReduceVisitor implements AstVisitor<AST<?>> {
     @Override
     public AST<?> visit(LongValue n) {
         return n;
@@ -108,5 +110,15 @@ public class ReduceVisitor extends AbstractAstVisitor<AST<?>> {
     @Override
     public AST<?> visit(FunctionCallNode n) {
         return n;
+    }
+
+    @Override
+    public boolean canHandle(Blackboard bb, Object task) {
+        return false;
+    }
+
+    @Override
+    public Object solve(Blackboard bb, Object p) {
+        return null;
     }
 }

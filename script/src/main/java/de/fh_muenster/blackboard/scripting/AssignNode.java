@@ -30,17 +30,17 @@ public class AssignNode extends AbstractBinaryNode<String> {
 	 * @param id   of the variable to the left
 	 * @param expr expression of the right side
 	 */
+	ValueVisitor vv= new ValueVisitor();
 	AssignNode(AST<String> id, AST<?> expr) {
 		super(id, "=", expr);
-		if (!ValueVisitor.mapstack.containsKey(id.data())){
-			ValueVisitor.mapstack.put(id.data(), new Stack<>());
+		if(!(expr instanceof FunctionCallNode)){
+			vv.visit(this);
 		}
-		ValueVisitor.mapstack.get(id().data()).push(expr);
 	}
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see java.lang.Object#toString()
 	 */
 	@Override
@@ -50,7 +50,7 @@ public class AssignNode extends AbstractBinaryNode<String> {
 
 	/**
 	 * Get the left identifier AST.
-	 * 
+	 *
 	 * @return
 	 */
 	@SuppressWarnings("unchecked")
@@ -60,7 +60,7 @@ public class AssignNode extends AbstractBinaryNode<String> {
 
 	/**
 	 * Get the right AST with the assignment expression.
-	 * 
+	 *
 	 * @return expression AST
 	 */
 	public final AST<?> expr() {
@@ -69,7 +69,7 @@ public class AssignNode extends AbstractBinaryNode<String> {
 
 	/**
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see de.fh_muenster.blackboard.scripting.AST#accept(de.fh_muenster.blackboard.scripting.AstVisitor)
 	 */
 	@Override

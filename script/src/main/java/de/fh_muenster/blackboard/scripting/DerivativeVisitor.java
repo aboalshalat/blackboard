@@ -3,16 +3,23 @@ package de.fh_muenster.blackboard.scripting;
 import de.fh_muenster.blackboard.Blackboard;
 
 //import java.lang.foreign.VaList;
+// import java.lang.foreign.SymbolLookup;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+import static de.fh_muenster.blackboard.Blackboard.log;
 
-public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
+
+public class DerivativeVisitor implements AstVisitor<AST<?>> {
     private ValueVisitor vl;
-    protected Label refLabel;
-    protected Map<String, Function<AST<?>, AST<?>>> derivate = new HashMap<>();
+    protected static Label refLabel;
+    protected static double value;
+    protected static Map<String , FunctionNode> functions = new HashMap<>();
+    protected  Map<String, Function<AST<?>, AST<?>>> derivate = new HashMap<>();
+    List<String> definierte  = List.of("ln","sin","cos","exp");
+   protected Map<String,AST<?>> derivate2 = new HashMap<>();
 
     public void initStandardDerivate() {
         derivate.put("ln", arg -> new DivideNode(new DoubleValue((double) 1), arg));
@@ -22,37 +29,26 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
         derivate.put("tan", arg -> new DivideNode(new LongValue((long) 1),new PowerNode(new FunctionCallNode(new Label("cos"),List.of(arg)),new LongValue((long) 2))));
         // asin
         // acos
-        //
-        // TODO: 28.11.2023  add oder funcs
-
+    }
+    public void initStandardDerivate2() {
+        derivate2.put("ln",new DivideNode(new DoubleValue(1d),refLabel));
+    }
+    public void setRefLabel(String param){
+        refLabel = new Label(param);
     }
 
-
-    public DerivativeVisitor(Label label) {
+    public DerivativeVisitor() {
         super();
         initStandardDerivate();
-        vl = new ValueVisitor();
-        this.refLabel = label;
+
+
         // register as Knowledge Source
-        Blackboard blackboard = Blackboard.getInstance();
-        blackboard.register(this);
+        // Blackboard blackboard = Blackboard.getInstance();
+        // blackboard.register(this);
         // not working devirate
         //DervirateVisitor dv= new DervirateVisitor(this);
     }
 
-    public AST<?> deveriate (AST<?> expr){
-        if (expr instanceof LongValue || expr instanceof DoubleValue){
-            return new DoubleValue(0d);
-        }
-        if (expr instanceof Label){
-            if (((Label) expr).equals(refLabel) ){
-                return new DoubleValue(1d);
-            }else {
-                return visit((Label) expr);
-            }
-        }
-        return expr;
-    }
     @Override
     public AST<?> visit(LongValue n) {
         return new LongValue((long) 0);
@@ -85,10 +81,15 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
     }
     // deveriates a PowerNode
 
-
     public AST<?> diveratePower2(AST<?> base, AST<?> exp){
         double power = 0, times = 0;
-        try {
+        boolean returned = false;
+        //if (!(exp instanceof  FunctionCallNode || ){
+        if (exp instanceof  OperationNode){
+            returned = checker((OperationNode) exp);
+
+        }
+        if(!(exp instanceof FunctionCallNode || returned == false)){
             power = exp.accept(vl);
             if (power == 0){
                 return new DoubleValue(0d);
@@ -96,7 +97,8 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
             times = power;
             --power;
             return new TimesNode(new DoubleValue(times), new PowerNode(base, new DoubleValue(power)) );
-        }catch (Exception e){
+            // for variable or functioncall in exp
+        }else {
             AST<?> lnTerm = new TimesNode(new FunctionCallNode(new Label("ln"),List.of(base)), exp) ;
             AST<?> difLnTerm = lnTerm.accept(this);
             return new TimesNode(difLnTerm,new PowerNode(base,exp));
@@ -117,6 +119,18 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
         return new PlusNode(new TimesNode((lPrime), node.right()), new TimesNode(node.left(),(rPrime)));
     }
 
+    public Boolean checker (OperationNode n){
+        if ((n.left() instanceof  FunctionCallNode || n.left().equals(refLabel))){
+            n.left().accept(vl);
+            return true ;
+        }
+
+        else if ((n.right() instanceof  FunctionCallNode || n.right().equals(refLabel))) {
+            n.right().accept(vl);
+            return true;
+        } else
+            return false;
+    }
     private AST<?> quotientRule(OperationNode node) {
         AST<?> lPrime = node.left().accept(this);
         AST<?> rPrime = node.right().accept(this);
@@ -148,69 +162,49 @@ public class DerivativeVisitor extends AbstractAstVisitor<AST<?>> {
 
     @Override
     public AST<?> visit(FunctionCallNode n) {
-        AST<?> inFunc = n.values().get(0).accept(this);
-        return new TimesNode(derivate.get(n.data()).apply(n.values().get(0)), inFunc);
-    }
-
-    public AST<?> diveratePower(AST<?> base, AST<?> exp){
-        if (exp instanceof Label && exp.equals(refLabel)){
-            throw new IllegalArgumentException("Need to implement 5 ^ x");
+        String functionname = n.functionName();
+        if (definierte.contains(functionname)) {
+            AST<?> inFunc = n.values().get(0).accept(this);
+            return new TimesNode(derivate.get(n.data()).apply(n.values().get(0)), inFunc);
         }
-        // case no breakets in exponent
-        double power1 = 0, times1 = 0;
-        long power2 = 0 , times2 = 0;
-        if (exp instanceof Value<?>){
-            if (exp instanceof DoubleValue) {
-                power1 = ((DoubleValue) exp).getDouble();
-                times1 = power1;
-                if (power1 == 0) {
-                    return new DoubleValue(0d);
-                } else {
-                    --power1;
-                }
+        vl = new ValueVisitor();
+        AST<?> functionBody = null;
+        AST<?> diverativeBody = null;
+        String param;
+        double callValue = n.values().get(0).accept(vl);
+        value = callValue;
+
+        String originalFunctionname =functionname.replace("'","");
+        if (functions.containsKey(originalFunctionname)){
+            functionBody = functions.get(originalFunctionname).body();
+            if (functions.get(originalFunctionname).parameters().size() > 1){
+                throw new IllegalArgumentException("A Function with more than 1 parameter cannot be diverated");
             }
-            if (exp instanceof LongValue) {
-                power2 = ((LongValue) exp).getLong();
-                times2 = power2;
-                if (power2 == 0) {
-                    return new DoubleValue(0d);
-                } else {
-                    --power2;
-                }
-            }
+            param = functions.get(originalFunctionname).parameters().get(0).toString();
+            setRefLabel(param);
+
+
+
+            diverativeBody = functionBody.accept(this);
+            log("Derivative  : %s",diverativeBody);
+            functions.put(functionname,new FunctionNode(new Label(functionname),List.of(new Label(param)),diverativeBody));
+
+            return diverativeBody;
         }
 
-        if (base instanceof Label ){
-            if(base.equals(refLabel) && exp instanceof DoubleValue) {
-                return new TimesNode(new DoubleValue(times1), new PowerNode(base, new DoubleValue(power1)));
-            }
-
-            if(base.equals(refLabel) && exp instanceof LongValue) {
-                //return new TimesNode(base, exp);
-                return new TimesNode(new LongValue(times2), new PowerNode(base, new LongValue(power2)));
-            }
-        }
-        // deveriate a function
-
-        if(base instanceof FunctionCallNode && exp instanceof DoubleValue ){
-            return new TimesNode(new DoubleValue(times1), base);
-        }
-        if(base instanceof FunctionCallNode && exp instanceof LongValue ){
-            return new TimesNode(new LongValue(times2), base);
-        }
-        // for complex exponents like 5 + 4;
-        try{
-            power1 = exp.accept(vl);
-            times1 = power1;
-            --power1;
-            return new TimesNode(new DoubleValue(times1), new PowerNode(base, new DoubleValue(power1)));
-        }catch (Exception e){
-            System.out.println("There was a problem to identify the power node");
-            e.printStackTrace();
-        }
-        // if there is no label
-        return new DoubleValue(0d);
+        return functionBody;
+        //AST<?> inFunc = n.values().get(0).accept(this);
+        //return new TimesNode(derivate.get(n.data()).apply(n.values().get(0)), inFunc);
     }
 
 
+    @Override
+    public boolean canHandle(Blackboard bb, Object task) {
+        return false;
+    }
+
+    @Override
+    public Object solve(Blackboard bb, Object p) {
+        return null;
+    }
 }

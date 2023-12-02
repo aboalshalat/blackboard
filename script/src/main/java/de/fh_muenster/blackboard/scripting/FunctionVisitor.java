@@ -17,9 +17,8 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
         // register as Knowledge Source
         Blackboard blackboard = Blackboard.getInstance();
         blackboard.register(this);
-        // not working devirate
-        //DervirateVisitor dv= new DervirateVisitor(this);
     }
+
 
     public void addDefaultFunctions(){
         //power
@@ -86,6 +85,8 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
     public Function<double[],Double> visit (FunctionNode n) {
         // saves the values
         //List<String> parameterList = n.parameters().parameters();
+        DerivativeVisitor.functions.put(n.id(),n);
+
         List<AST<String>> paraAstList = n.parameters();
         List<String> parameterList = new ArrayList<String>();
         // Extract the Strings from the ASTList
@@ -169,7 +170,16 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
 
     @Override
     public Function<double[], Double> visit(FunctionCallNode n) {
-        //TODO Add the missing Default Functions
+        String functionName = n.functionName();
+        if (functionName.contains("'")){
+            DerivativeVisitor dv = new DerivativeVisitor();
+            n.accept(dv);
+            if (DerivativeVisitor.functions.containsKey(functionName)){
+                DerivativeVisitor.functions.get(functionName).accept(this);
+            }
+
+        }
+
         return findFunction(n.functionName());
     }
 }

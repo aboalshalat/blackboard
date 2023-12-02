@@ -91,7 +91,8 @@ public final class BasicBlackboard implements Blackboard {
 	 * @return
 	 */
 	private CompletingFuture write(CompletingFuture future, Object task) {
-		for (KnowledgeSource<?, ?> ks : SOLVERS) {
+		Set<KnowledgeSource<?,?>> alist = new HashSet<>(SOLVERS);
+		for (KnowledgeSource<?, ?> ks : alist) {
 			if (ks.canHandle(this, task)) {
 				try {
 					Object answer = ks.solve(this, task);

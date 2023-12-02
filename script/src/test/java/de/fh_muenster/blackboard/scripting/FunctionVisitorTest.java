@@ -1,10 +1,10 @@
 package de.fh_muenster.blackboard.scripting;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 public class FunctionVisitorTest extends ValueVisitorTest {
 
     @Test
