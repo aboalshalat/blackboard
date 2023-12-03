@@ -14,3 +14,4 @@ build
 /.idea/vcs.xml
 /.settings/org.eclipse.buildship.core.prefs
 /.settings/org.eclipse.core.resources.prefs
+.DS_Store

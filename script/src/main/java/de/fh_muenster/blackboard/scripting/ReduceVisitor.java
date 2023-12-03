@@ -19,22 +19,20 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
         return n;
     }
 
-
-
-    public AST<?> createAST(Operation n, AST<?> operand01, AST<?> operand02) {
+    public AST<?> createAST(Operation n, AST<?> left, AST<?> right) {
         switch (n) {
             case PLUS:
-                return new PlusNode(operand01,operand02);
+                return new PlusNode(left,right);
             case MINUS:
-                return new MinusNode(operand01,operand02);
+                return new MinusNode(left,right);
             case TIMES:
-                return new TimesNode(operand01,operand02);
+                return new TimesNode(left,right);
             case DIVIDE:
-                return new DivideNode(operand01,operand02);
+                return new DivideNode(left,right);
             case POWER,POWER2:
-                return new PowerNode(operand01,operand02);
+                return new PowerNode(left,right);
             default:
-                return operand01;
+                return left;
         }
     }
     @Override
@@ -47,7 +45,9 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
             case PLUS:
                 if (left.data().equals(new LongValue(0L).data())){
                     return right;
-                }else if(right.data().equals(new LongValue(0L).data())) return left;
+                }else if(right.data().equals(new LongValue(0L).data())){
+                    return left;
+                }
                 break;
             case MINUS:
                 if (left.data().equals(new LongValue(0L).data())){return right;
@@ -68,7 +68,7 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
                 break;
             case POWER,POWER2:
                 if (right.data().equals(new LongValue(0L).data()) ){return new LongValue(new LongValue(1L).data());}
-                else if (right.data().equals(new LongValue(1L).data()) )  {return left;}
+                else if (right.data().equals(new LongValue(1L).data())){return left;}
                 else if (left.data().equals(new LongValue(1L).data()) ) {return new LongValue(new LongValue(1L).data());}
                 break;
             default:
