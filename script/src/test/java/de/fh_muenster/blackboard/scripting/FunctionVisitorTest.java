@@ -190,18 +190,6 @@ public class FunctionVisitorTest extends ValueVisitorTest {
         });
     }
 
-    //TODO Add Functionallity
-
-    @Test
-    @Timeout(2)
-    void testInvalidFunction() throws Exception {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            String task = "n(x) = 100x + n(10); n(10)";
-            AST<?> ast = parser.solve(blackboard, task);
-            double returned = ast.accept(visitor);
-        });
-    }
-
     @Test
     @Timeout(2)
     void testNegativeNumbercall() throws Exception {

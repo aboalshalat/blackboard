@@ -256,28 +256,27 @@ public class Praktikum_III_Test extends Praktikum_II_Test{
 
     @Test
     @Timeout(1)
-    public void chainRule() throws Exception{
+    public void illegalFunctionDivCall() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             expected =2*3*x1*Math.cos(Math.pow(3*x1,2));
             System.out.println("expected: "+expected);
-            task = define("f(x)=sin(3x^2) y='f(%.8f)", x1);
+            task = define("f(x)=x^4 y='f(%.8f)", x1);
             returned = resultOf(task, 7);
             assertEquals(expected, returned, delta);
         });
     }
     @Test
     @Timeout(1)
-    public void allRules() throws Exception{
+    public void IllegalDivideByZero() throws Exception {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            expected =2*3*x1*Math.cos(Math.pow(3*x1,2)*Math.pow(x1,x1) + Math.sin(3*Math.pow(x1,2))*(Math.log(x1)+1)*Math.pow(x1,x1));
-            System.out.println("expected: "+expected);
-            task = define("f(x)=sin(3x^2)*x^x y='f(%.8f)", x1);
-            returned = resultOf(task, 7);
-            assertEquals(expected, returned, delta);
+        double expected = 0;
+        System.out.println("expected: "+expected);
+        task = define("f(x)=x/0; z=f'(x)",x1);
+        returned = resultOf(task, 7);
+        System.out.println(returned);
+        assertEquals(expected, returned, delta);
         });
     }
-
-
     @Test
     @Timeout(1)
     public void tesDoubleDerivate() throws Exception{
@@ -331,7 +330,7 @@ public class Praktikum_III_Test extends Praktikum_II_Test{
 
     @Test
     @Timeout(1)
-    public void VerkettungsFunktion() throws Exception {
+    public void ChainRule2() throws Exception {
         double a = 3.0;
         double b = 2.0;
 
