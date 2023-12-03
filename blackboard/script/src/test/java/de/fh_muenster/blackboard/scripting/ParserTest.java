@@ -51,7 +51,6 @@ class ParserTest {
 	}
 
 	@Test
-	//@Disabled
 	@Timeout(2)
 	void testAddition() throws Exception {
 		assertNotNull(blackboard, "blackboar is NP");
@@ -98,7 +97,7 @@ class ParserTest {
 	//@Disabled
 	@Timeout(2)
 	void testAssignment() throws Exception {
-		String task = " x  = 3.25";
+		String task = " x  = 3.25;";
 		AST<?> ast = parser.solve(blackboard, task);
 		assertNotNull(ast, "ast is null");
 		assertTrue(ast instanceof AssignNode);
@@ -176,7 +175,6 @@ class ParserTest {
 	}
 	
 	@Test
-	@Disabled
 	@Timeout(2)
 	void testMultAndAdd()throws Exception {
 		String task = "4 * 5 + 3";
@@ -196,11 +194,10 @@ class ParserTest {
 	}
 	
 
-	
 	@Test
 	@Timeout(2)
 	void assignmentAddTest() throws Exception {
-		String task = "y = 4 + 5";
+		String task = "y = 4 + 5;";
 		AST<?> ast = parser.solve(blackboard, task);
 		System.out.printf("Assignment mit add: %s %n", ast);
 		assertNotNull(ast, "ast ist null");
@@ -217,27 +214,107 @@ class ParserTest {
 	}
 	// mult and Divison
 	@Test
-	@Timeout(2)
-	void multAndDivAndAddAndSub()throws Exception {
-		String taskt = "5 + 4 - 1 * 4 + 10 / 2";
+	@Timeout(2) 
+	void notWorkingMult()throws Exception {
+		String taskt = "5 * 4 + 5 * 7 + 5 * 7";
 		AST<?> ast = parser.solve(blackboard, taskt);
 		System.out.printf("All Symbols :%s %n",ast);
 		assertNotNull(ast, "ast ist null");
 		//assertTrue(ast instanceof DivideNode);
 	}
-	// Ungültige Eingaben
+	// power
+	@Test
+	@Timeout(2)
+	void powerTest()throws Exception{
+		String task = "5 ** 4";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("Power Function: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		assertTrue(ast instanceof PowerNode2);
+	}
+	
+	// power
+	@Test
+	@Timeout(2)
+	void powerTest2()throws Exception{
+		String task = "5 ** 4 ** ( 4 + 5)";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("Power Function: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
+	
+	// invalid Input
 	@Test 
 	@Timeout(2)
-	void ungueltigAdd() {
+	void invalidAdd() {
 	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
 			String task = "+";
 			AST<?> ast = parser.solve(blackboard, task);
 			System.out.printf("Punkt vor Strich1: %s %n",ast);
-	        throw new IllegalArgumentException("Fehlermeldung");
+	    });
+	}
+	@Test 
+	@Timeout(2)
+	void invalidMult() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+			String task = "*";
+			AST<?> ast = parser.solve(blackboard, task);
+			System.out.printf("Punkt vor Strich1: %s %n",ast);
+	    });
+	}
+	@Test 
+	@Timeout(2)
+	void invalidDiv() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+			String task = "/";
+			AST<?> ast = parser.solve(blackboard, task);
+			System.out.printf("Punkt vor Strich1: %s %n",ast);
 	    });
 	}
 	
+	// breaketTest
+	//TODO Muss fehler bekommen
+	@Test
+	@Timeout(2)
+	void breaketInvalid() {
+	 Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+		String task = "( 4+ 5))";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("breaketInvalid: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	 });
+	}
+	// Test
+	@Test
+	@Timeout(2)
+	void testSign2()throws Exception{
+		String task = "(-4 + -5)";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("testSign: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
+	@Test
+	@Timeout(2)
+	void testSign3()throws Exception{
+		String task = "(-4 + -5) * (-4 + 5)";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("testSign: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
 	
+	@Test
+	@Timeout(2)
+	void testAssign()throws Exception{
+		String task = "a = 5; b = 6; c = a + b;";
+		AST<?> ast = parser.solve(blackboard, task);
+		System.out.printf("testAssign: %s %n",ast);
+		assertNotNull(ast, "ast ist null");
+		//assertTrue(ast instanceof PowerNode2);
+	}
 	
 	
 	

@@ -70,12 +70,82 @@ class ValueVisitorTest {
 
 	@Test
 	@Timeout(2)
-	@Disabled
 	void testArithmetic() throws Exception {
 		String task = "  7.5 + 3 * 5 - 2.25";
 		double expected = 20.25;
 		double returned = blackboard.answer(Double.class, task);
 		assertEquals(expected, returned, delta);
 	}
-
+	
+	// Unsere Tests
+	@Test
+	@Timeout(2)
+	void testMinus() throws Exception {
+		String task = "7.5 - 2.0";
+		double excpeted = 5.5;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testMult() throws Exception{
+		String task = "6.0 * 3.0";
+		double excpeted = 18.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testDiv() throws Exception{
+		String task = "6.0 / 3.0";
+		double excpeted = 2.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	@Test
+	@Timeout(2)
+	void testPower1() throws Exception{
+		String task = "6.0 ^ 2.0";
+		double excepted = 36.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excepted, returned, delta);
+	}
+	@Test
+	@Timeout(2)
+	void testPower2() throws Exception{
+		String task = "6.0 ** 2.0";
+		double excepted = 36.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excepted, returned, delta);
+	}
+	
+	@Test
+	@Timeout(2)
+	void test() throws Exception{
+		String task = "5 + 6.0 * 3.0-4";
+		double excpeted = 19.0;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	@Test
+	@Timeout(2)
+	void signTest() throws Exception{
+		String task = "-4";
+		double excpeted = -4;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(excpeted, returned, delta);
+	}
+	
+	// Add Tests for Value
+	@Test
+	@Timeout(2)
+	void assignArithmeticTest() throws Exception{
+		String task = "a = 6; b = 10; c = 5^a; d = a + b + c;";
+		double expected = Math.pow(5, 6) + 10 + 6;
+		double returned = blackboard.answer(Double.class, task);
+		assertEquals(expected, returned);
+	}
+ 
 }

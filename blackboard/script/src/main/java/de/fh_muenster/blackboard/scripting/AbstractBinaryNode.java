@@ -40,6 +40,16 @@ abstract class AbstractBinaryNode<D> extends AstNode<D> {
 	}
 
 	/**
+	 * @param id   of the variable to the left
+	 * @param used for signed nodes. like -5
+	 */
+	AbstractBinaryNode(AST<?> mhs, D data) {
+		super(null, data);
+		super.childs().add(mhs);
+		mhs.setParent(this);
+	}
+	
+	/**
 	 * (non-Javadoc)
 	 * 
 	 * @see de.fh_muenster.blackboard.scripting.AstNode#childs()

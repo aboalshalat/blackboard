@@ -32,6 +32,9 @@ abstract class OperationNode extends AbstractBinaryNode<Operation> {
 	OperationNode(AST<?> left, Operation op, AST<?> right) {
 		super(left, op, right);
 	}
+	OperationNode(AST<?> left, Operation op) {
+		super(left, op);
+	}
 
 	/**
 	 * (non-Javadoc)
