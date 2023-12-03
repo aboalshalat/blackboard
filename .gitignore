@@ -1,5 +1,17 @@
-.DS_Store
-.settings
+# Ignore Gradle project-specific cache directory
+.gradle
+# Ignore  Eclipse build output directory
+bin
+org.eclipse.jdt.core.prefs
 .classpath
-org.eclipse.jdt
-/blackboard.zip
+# Ignore Gradle build output directory
+build
+/.idea/.gitignore
+/.idea/compiler.xml
+/.idea/gradle.xml
+/.idea/jarRepositories.xml
+/.idea/misc.xml
+/.idea/vcs.xml
+/.settings/org.eclipse.buildship.core.prefs
+/.settings/org.eclipse.core.resources.prefs
+.DS_Store
