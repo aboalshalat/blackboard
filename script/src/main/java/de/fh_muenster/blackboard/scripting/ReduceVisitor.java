@@ -2,14 +2,13 @@ package de.fh_muenster.blackboard.scripting;
 
 import de.fh_muenster.blackboard.Blackboard;
 
-import java.util.IllegalFormatCodePointException;
-
 public class ReduceVisitor implements AstVisitor<AST<?>> {
-    @Override
-    public AST<?> visit(LongValue n) {
-        return n;
-    }
 
+    static String argument_variable= "x";
+
+
+    @Override
+    public AST<?> visit(LongValue n) {return  n;}
     @Override
     public AST<?> visit(DoubleValue n) {
         return n;
@@ -20,100 +19,90 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
         return n;
     }
 
-    public boolean checkEqualsZero(AST<?> node) {
-        boolean res = (node instanceof LongValue && node.data().equals((long) 0)) || (node instanceof DoubleValue && node.data().equals((double) 0));
-        return res;
-    }
 
-    public boolean checkEqualsOne(AST<?> node) {
-        return (node instanceof LongValue && node.data().equals((long) 1)) || (node instanceof DoubleValue && node.data().equals((double) 1));
-    }
 
+    public AST<?> createAST(Operation n, AST<?> operand01, AST<?> operand02) {
+        switch (n) {
+            case PLUS:
+                return new PlusNode(operand01,operand02);
+            case MINUS:
+                return new MinusNode(operand01,operand02);
+            case TIMES:
+                return new TimesNode(operand01,operand02);
+            case DIVIDE:
+                return new DivideNode(operand01,operand02);
+            case POWER,POWER2:
+                return new PowerNode(operand01,operand02);
+            default:
+                return operand01;
+        }
+    }
     @Override
     public AST<?> visit(OperationNode n) {
+
         AST<?> left = n.left().accept(this);
         AST<?> right = n.right().accept(this);
-
-        AST<?> res;
-        switch (n.data()) {
+        Operation op = n.data();
+        switch (op) {
             case PLUS:
-                if (checkEqualsZero(left)) {
-                    res = right;
-                } else if (checkEqualsZero(right)) {
-                    res = left;
-                } else {
-                    res = new PlusNode(left, right);
-                }
+                if (left.data().equals(new LongValue(0L).data())){
+                    return right;
+                }else if(right.data().equals(new LongValue(0L).data())) return left;
                 break;
             case MINUS:
-                //TODO Equals => 0;
-                if (checkEqualsZero(left)) {
-                    res = right;
-                } else if (checkEqualsZero(right)) {
-                    res = left;
-                } else {
-                    res = new MinusNode(left, right);
-                }
+                if (left.data().equals(new LongValue(0L).data())){return right;
+                }else if (right.data().equals(new LongValue(0L).data())){return left;
+                }else if (left.data().equals(right.data())){return new LongValue(0L);}
                 break;
             case TIMES:
-                if (checkEqualsZero(left) || checkEqualsZero(right)) {
-                    res = new DoubleValue((double) 0);
-                } else if (checkEqualsOne(left)) {
-                    res = right;
-                } else if (checkEqualsOne(right)) {
-                    res = left;
-                } else {
-                    res = new TimesNode(left, right);
+                if (left.data().equals(new LongValue(1L).data())) {return right;}
+                else if (right.data().equals(new LongValue(1L).data())){return left;}
+                else if (left.data().equals(new LongValue(0L).data()) || (right.data().equals(new LongValue(0L).data()))){
+                    return new LongValue(0L);
                 }
                 break;
             case DIVIDE:
-                if (checkEqualsOne(right)) {
-                    res = left;
-                } else {
-                    res = new DivideNode(left, right);
-                }
+                if (right.data().equals(1L) ) {return left;}
+                else if (left.data().equals(1L) && right.data().equals(1L)) {return new LongValue(1L);}
+                else if (left.data().equals(right.data())) {return  new LongValue(1L);}
                 break;
-            case POWER, POWER2:
-                if (checkEqualsZero(right)) {
-                    // x^0=0
-                    res = new DoubleValue((double) 1);
-                }else if (checkEqualsOne(right)){
-                    // x^1=x
-                    res = left;
-            }
-                else {
-                    res = new PowerNode(left, right);
-                }
+            case POWER,POWER2:
+                if (right.data().equals(new LongValue(0L).data()) ){return new LongValue(new LongValue(1L).data());}
+                else if (right.data().equals(new LongValue(1L).data()) )  {return left;}
+                else if (left.data().equals(new LongValue(1L).data()) ) {return new LongValue(new LongValue(1L).data());}
                 break;
             default:
-                res = n;
+                break;
         }
-        return res;
+        return createAST(op,left,right);
     }
+
 
 
     @Override
     public AST<?> visit(AssignNode n) {
-        return null;
-    }
-
-    @Override
-    public AST<?> visit(SignNode n) {
-        return new SignNode(n.childs().get(0).accept(this), n.getOperation());
-    }
-
-    @Override
-    public AST<?> visit(BracketNode n) {
         return n;
     }
 
     @Override
+    public AST<?> visit(FunctionCallNode n) {
+        return n;
+    }
+
+
+
+    @Override
     public AST<?> visit(FunctionNode n) {
-        return new FunctionNode(n.functionName, n.parameters(), n.childs().get(0).accept(this));
+        return n;
     }
 
     @Override
-    public AST<?> visit(FunctionCallNode n) {
+    public AST<?> visit(SignNode n) {
+        return n;
+    }
+
+    @Override
+    public AST<?> visit(BracketNode n) {
         return n;
     }
 

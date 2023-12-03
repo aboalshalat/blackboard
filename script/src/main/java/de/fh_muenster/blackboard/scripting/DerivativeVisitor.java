@@ -232,8 +232,9 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
             ReduceVisitor rv = new ReduceVisitor();
 
             diverativeBody = functionBody.accept(this);
-            //diverativeBody = diverativeBody.accept(rv);
-            log("diverativeFunctionName: %s : %s",originalFunctionname,diverativeBody);
+            // reduce Body
+            diverativeBody = diverativeBody.accept(rv);
+            log("diverativeFunctionName: %s : %s",originalFunctionname+"'",diverativeBody);
             //functions.put(functionname,new FunctionNode(new Label(functionname),List.of(new Label(param)),diverativeBody));
             functions.put(originalFunctionname+"'",new FunctionNode(new Label(originalFunctionname+"'"),List.of(new Label(param)),diverativeBody));
 

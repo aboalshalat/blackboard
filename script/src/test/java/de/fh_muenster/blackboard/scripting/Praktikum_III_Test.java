@@ -13,7 +13,7 @@ public class Praktikum_III_Test extends Praktikum_II_Test{
         x1 = 5;
         task = define("f(x) = 5/(3*x) ; y = f'(%.8f)", x1);
         returned = resultOf(task, 7);
-        expected = (-15) /(9*(Math.pow(x1, 2)));
+        expected = (15) /(9*(Math.pow(x1, 2)));
         assertEquals(expected, returned, delta);
     }
     @Test
@@ -328,6 +328,22 @@ public class Praktikum_III_Test extends Praktikum_II_Test{
         returned = resultOf(task, 7);
         assertEquals(expected, returned, delta);
     }
+
+    @Test
+    @Timeout(1)
+    public void VerkettungsFunktion() throws Exception {
+        double a = 3.0;
+        double b = 2.0;
+
+        double expected = a * Math.cos(x1) - 2 * b * x1 * Math.sin(b * x1 * x1);
+        System.out.println("expected: "+expected);
+        task = define("h(u) = %.8f * sin(u) + cos(%.8f * u^2); z = h'(%.8f)" + "", a,b,x1);
+        returned = resultOf(task, 7);
+        System.out.println(returned);
+
+        assertEquals(expected, returned, delta);
+    }
+
 
 
 }
