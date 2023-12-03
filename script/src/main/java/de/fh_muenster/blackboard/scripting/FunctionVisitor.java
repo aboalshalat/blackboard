@@ -80,7 +80,21 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
             return Math.log(x[0]) / Math.log(2);
         };
         functions.put("lb",lb);
+
+        // sqrt
+        Function<double[],Double> sqrt = x -> {
+            isFunctionCallValid(x,1);
+            return Math.sqrt(x[0]);
+        };
+        functions.put("sqrt",sqrt);
+        // atan
+        Function<double[],Double> atan = x -> {
+            isFunctionCallValid(x,1);
+            return Math.atan(x[0]);
+        };
+        functions.put("atan",atan);
     }
+
 
     public Function<double[],Double> visit (FunctionNode n) {
         // saves the values
@@ -168,16 +182,57 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
         }
     }
 
+        public int isFunctionNameValid(String functionName) {
+            if (functionName == null || functionName.isEmpty()) {
+                return -1;
+            }
+            int apostropheCount = 0;
+            int len = functionName.length();
+            boolean hasValidStart = Character.isLetter(functionName.charAt(0)) || functionName.charAt(0) == '_';
+
+            if (!hasValidStart) {
+                return -1;
+            }
+            for (int i = 1; i < len; i++) {
+                char c = functionName.charAt(i);
+                if (c == '\'') {
+                    apostropheCount++;
+                } else if (!Character.isLetterOrDigit(c) && c != '_') {
+                    return -1;
+                } else if (apostropheCount > 0) {
+                    // Nicht-Apostroph-Zeichen nach Apostroph(en) gefunden
+                    return -1;
+                }
+            }
+            return apostropheCount;
+        }
+
+        public String primeToString(int count){
+        String parsed="";
+            for (int i = 0; i < count; i++) {
+                parsed = parsed +"'";
+            }
+        return parsed;
+        }
+
     @Override
     public Function<double[], Double> visit(FunctionCallNode n) {
         String functionName = n.functionName();
         if (functionName.contains("'")){
-            DerivativeVisitor dv = new DerivativeVisitor();
-            n.accept(dv);
-            if (DerivativeVisitor.functions.containsKey(functionName)){
-                DerivativeVisitor.functions.get(functionName).accept(this);
+            int count = isFunctionNameValid(functionName);
+            if (count < 1){
+                throw new IllegalArgumentException("The FuncitonName ist invalid: "+functionName);
             }
+            String originalFunction = functionName.replace("'","");
+            DerivativeVisitor dv = new DerivativeVisitor();
 
+            for (int i = count; i > 0; --i) {
+                DerivativeVisitor.count= primeToString(i);
+                n.accept(dv);
+                if (DerivativeVisitor.functions.containsKey(functionName)){
+                    DerivativeVisitor.functions.get(functionName).accept(this);
+                }
+            }
         }
 
         return findFunction(n.functionName());

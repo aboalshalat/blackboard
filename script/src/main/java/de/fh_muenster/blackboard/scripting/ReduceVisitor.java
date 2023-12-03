@@ -46,6 +46,7 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
                 }
                 break;
             case MINUS:
+                //TODO Equals => 0;
                 if (checkEqualsZero(left)) {
                     res = right;
                 } else if (checkEqualsZero(right)) {
@@ -74,12 +75,16 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
                 break;
             case POWER, POWER2:
                 if (checkEqualsZero(right)) {
+                    // x^0=0
                     res = new DoubleValue((double) 1);
-                } else {
+                }else if (checkEqualsOne(right)){
+                    // x^1=x
+                    res = left;
+            }
+                else {
                     res = new PowerNode(left, right);
                 }
                 break;
-
             default:
                 res = n;
         }
