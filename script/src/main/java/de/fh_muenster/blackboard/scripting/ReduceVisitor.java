@@ -43,34 +43,77 @@ public class ReduceVisitor implements AstVisitor<AST<?>> {
         Operation op = n.data();
         switch (op) {
             case PLUS:
+                // 0 +x = x
                 if (left.data().equals(new LongValue(0L).data())){
                     return right;
+                    // x + 0 = x
                 }else if(right.data().equals(new LongValue(0L).data())){
                     return left;
                 }
                 break;
             case MINUS:
-                if (left.data().equals(new LongValue(0L).data())){return right;
-                }else if (right.data().equals(new LongValue(0L).data())){return left;
-                }else if (left.data().equals(right.data())){return new LongValue(0L);}
+                // 0 - x = -x
+                if (left.data().equals(new LongValue(0L).data())) {
+                    return new SignNode(right, Operation.MINUS);
+                    // x - 0 = x
+                }else if (right.data().equals(new LongValue(0L).data())) {
+                    return left;
+                }
+                // x - x = 0
+                else if (left.data().equals(right.data())) {
+                    return new LongValue(0L);
+                }
                 break;
+
             case TIMES:
-                if (left.data().equals(new LongValue(1L).data())) {return right;}
-                else if (right.data().equals(new LongValue(1L).data())){return left;}
+                //1 * x = x
+                if (left.data().equals(new LongValue(1L).data())) {
+                    return right;
+                }
+                //x * 1 = x
+                else if (right.data().equals(new LongValue(1L).data())){
+                    return left;
+                }
+                //x * 0 = 0; 0 * x = 0;
                 else if (left.data().equals(new LongValue(0L).data()) || (right.data().equals(new LongValue(0L).data()))){
                     return new LongValue(0L);
                 }
                 break;
+
             case DIVIDE:
-                if (right.data().equals(1L) ) {return left;}
-                else if (left.data().equals(1L) && right.data().equals(1L)) {return new LongValue(1L);}
-                else if (left.data().equals(right.data())) {return  new LongValue(1L);}
+                // x/1= x
+                if (right.data().equals(1L) ) {
+                    return left;
+                }
+                // 1 / 1 = 1
+                else if (left.data().equals(1L) && right.data().equals(1L)) {
+                    return new LongValue(1L);
+                }
+                // x / x = 1
+                else if (left.data().equals(right.data())) {
+                    return  new LongValue(1L);
+                }
                 break;
+
             case POWER,POWER2:
-                if (right.data().equals(new LongValue(0L).data()) ){return new LongValue(new LongValue(1L).data());}
-                else if (right.data().equals(new LongValue(1L).data())){return left;}
-                else if (left.data().equals(new LongValue(1L).data()) ) {return new LongValue(new LongValue(1L).data());}
+                //x^0 = 1;
+                if (right.data().equals(new LongValue(0L).data()) ){
+                    return new LongValue(new LongValue(1L).data());
+                }
+                //x^1 = x;
+                else if (right.data().equals(new LongValue(1L).data())) {
+                    return left;
+                }
+                // 1 ^ x = 1;
+                else if (left.data().equals(new LongValue(1L).data()) ) {
+                    return new LongValue(new LongValue(1L).data());
+                }
+                // 0 ^x = 0
+                else if (left.data().equals(new LongValue(0L).data()) ) {
+                    return new LongValue(new LongValue(0L).data());
+                }
                 break;
+
             default:
                 break;
         }

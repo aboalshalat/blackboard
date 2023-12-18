@@ -1,8 +1,0 @@
-# Ignore Gradle project-specific cache directory
-.gradle
-# Ignore  Eclipse build output directory
-bin
-org.eclipse.jdt.core.prefs
-.classpath
-# Ignore Gradle build output directory
-build

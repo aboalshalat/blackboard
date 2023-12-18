@@ -223,15 +223,18 @@ public class FunctionVisitor extends AbstractAstVisitor<Function<double[],Double
             if (count < 1){
                 throw new IllegalArgumentException("The FuncitonName ist invalid: "+functionName);
             }
-            String originalFunction = functionName.replace("'","");
-            DerivativeVisitor dv = new DerivativeVisitor();
+            /*String originalFunction = functionName.replace("'","");*/
 
+            DerivativeVisitor dv = new DerivativeVisitor();
+            // multi diverate
             for (int i = count; i > 0; --i) {
                 DerivativeVisitor.count= primeToString(i);
                 n.accept(dv);
+                /*
                 if (DerivativeVisitor.functions.containsKey(functionName)){
                     DerivativeVisitor.functions.get(functionName).accept(this);
                 }
+                */
             }
         }
 

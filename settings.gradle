@@ -11,4 +11,6 @@ plugins {
 }
 
 rootProject.name = 'blackboard'
-include('core', 'script')
+include('core', 'script', 'linearalgebra')
+include 'linearalgebra'
+

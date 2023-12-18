@@ -20,7 +20,7 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
     protected static Map<String , FunctionNode> functions = new HashMap<>();
     protected  Map<String, Function<AST<?>, AST<?>>> derivate = new HashMap<>();
     //TODO add Missing Functions asin, acos, atan
-    List<String> definierte  = List.of("ln","sin","cos","exp", "tan", "asin", "sqrt", "atan","acos");
+    List<String> definedFunctions = List.of("ln","sin","cos","exp", "tan", "asin", "sqrt", "atan","acos");
    protected Map<String,AST<?>> derivate2 = new HashMap<>();
 
     public void initStandardDerivate() {
@@ -36,9 +36,6 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         // asin
         // acos
     }
-    public void initStandardDerivate2() {
-        derivate2.put("ln",new DivideNode(new DoubleValue(1d),refLabel));
-    }
     public void setRefLabel(String param){
         refLabel = new Label(param);
     }
@@ -46,13 +43,6 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
     public DerivativeVisitor() {
         super();
         initStandardDerivate();
-
-
-        // register as Knowledge Source
-        // Blackboard blackboard = Blackboard.getInstance();
-        // blackboard.register(this);
-        // not working devirate
-        //DervirateVisitor dv= new DervirateVisitor(this);
     }
 
     @Override
@@ -81,15 +71,25 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
             case MINUS -> res = minusRule(n);
             case TIMES -> res = productRule(n);
             case DIVIDE -> res = quotientRule(n);
-            case POWER, POWER2 -> res = diveratePower2(n.left(), n.right());
+            case POWER, POWER2 -> res = derivativePower(n.left(), n.right());
         }
         return res;
     }
     // deveriates a PowerNode
 
-    public AST<?> diveratePower2(AST<?> base, AST<?> exp){
+    public AST<?> derivativePower(AST<?> base, AST<?> exp){
         double power = 0, times = 0;
         boolean returned = false;
+        if ((base instanceof DoubleValue || base instanceof  LongValue) && (exp instanceof DoubleValue || exp instanceof LongValue)){
+            return new LongValue( 0L);
+
+        } else if ((base instanceof OperationNode || base instanceof SignNode || base instanceof BracketNode) && (exp instanceof DoubleValue || exp instanceof  LongValue || exp instanceof  OperationNode || exp instanceof  SignNode || exp instanceof  BracketNode)) {
+
+            if ( base instanceof OperationNode && !isLabelOrFunctionCall((OperationNode) exp) || exp instanceof OperationNode &&!isLabelOrFunctionCall((OperationNode) base)){
+                return new LongValue( 0L);
+            }
+        }
+        else
         //if (!(exp instanceof  FunctionCallNode || ){
         if(exp instanceof LongValue || exp instanceof  DoubleValue){
             power = exp.accept(vl);
@@ -102,10 +102,9 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         }
 
         if (exp instanceof  OperationNode){
-            returned = checker((OperationNode) exp);
-
+            returned = isLabelOrFunctionCall((OperationNode) exp);
         }
-        if(returned != false){
+        if(returned){
             power = exp.accept(vl);
             if (power == 0){
                 return new DoubleValue(0d);
@@ -115,6 +114,9 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
             return new TimesNode(new DoubleValue(times), new PowerNode(base, new DoubleValue(power)) );
             // for variable or functioncall in exp
         }else {
+            if (base.accept(vl) <= 0){
+                throw new IllegalArgumentException("Illegal ln call with value <= 0");
+            }
             AST<?> lnTerm = new TimesNode(new FunctionCallNode(new Label("ln"),List.of(base)), exp) ;
             AST<?> difLnTerm = lnTerm.accept(this);
             return new TimesNode(difLnTerm,new PowerNode(base,exp));
@@ -135,7 +137,7 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         return new PlusNode(new TimesNode((lPrime), node.right()), new TimesNode(node.left(),(rPrime)));
     }
 
-    public Boolean checker (OperationNode n){
+    public Boolean isLabelOrFunctionCall(OperationNode n){
         if ((n.left() instanceof  FunctionCallNode || n.left().equals(refLabel))){
             n.left().accept(vl);
             return true ;
@@ -147,22 +149,18 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         } else
             return false;
     }
-    private AST<?> quotientRule(OperationNode node) {
-        /*AST<?> lPrime = node.left().accept(this);
-        AST<?> rPrime = node.right().accept(this);
-        AST<?> numerator = new MinusNode(new TimesNode(lPrime, node.right()), new TimesNode(node.left(), rPrime));
-        return new DivideNode(numerator, new PowerNode(node.right(), new DoubleValue((double) 0)));
-        */
 
-        AST<?> lPrime = node.left().accept(this);
-        AST<?> rPrime = node.right().accept(this);
+
+    private AST<?> quotientRule(OperationNode node) {
+        AST<?> leftTerm = node.left().accept(this);
+        AST<?> rightTerm = node.right().accept(this);
         if (node.right().data().equals(0))
-            throw new IllegalArgumentException("nenner soll  nicht null sein");
-        AST<?> term_01 =new TimesNode(lPrime,node.right());
-        AST<?> term_02 =new TimesNode(node.left(),rPrime);
-        AST<?> nomirateur =new MinusNode(term_01,term_02);
-        AST<?> denomirateur =new PowerNode(node.right(),new LongValue(2L));
-        return new DivideNode(nomirateur,denomirateur);
+            throw new IllegalArgumentException("denominator is zero");
+        AST<?> leftFactor =new TimesNode(leftTerm,node.right());
+        AST<?> rightFactor =new TimesNode(node.left(),rightTerm);
+        AST<?> counter =new MinusNode(leftFactor,rightFactor);
+        AST<?> denominator =new PowerNode(node.right(),new LongValue(2L));
+        return new DivideNode(counter,denominator);
     }
 
     @Override
@@ -197,7 +195,7 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
     @Override
     public AST<?> visit(FunctionCallNode n) {
         String functionname = n.functionName();
-        if (definierte.contains(functionname)) {
+        if (definedFunctions.contains(functionname)) {
             // chain rule
             AST<?> inFunc = n.values().get(0).accept(this);
             return new TimesNode(derivate.get(n.data()).apply(n.values().get(0)), inFunc);
@@ -206,7 +204,7 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         // Value Visitor to get expression
         vl = new ValueVisitor();
         AST<?> functionBody = null;
-        AST<?> diverativeBody = null;
+        AST<?> derivativeBody = null;
         // from the parent function
         String param;
         // validate function input and create a double value
@@ -220,7 +218,7 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
         // search for the original function
         if (functions.containsKey(originalFunctionname)){
             functionBody = functions.get(originalFunctionname).body();
-            // check if the function only has one parameter
+            // check if t he function only has one parameter
             if (functions.get(originalFunctionname).parameters().size() > 1){
                 throw new IllegalArgumentException("A Function with more than 1 parameter cannot be diverated");
             }
@@ -231,14 +229,14 @@ public class DerivativeVisitor implements AstVisitor<AST<?>> {
 
             ReduceVisitor rv = new ReduceVisitor();
 
-            diverativeBody = functionBody.accept(this);
+            derivativeBody = functionBody.accept(this);
             // reduce Body
-            diverativeBody = diverativeBody.accept(rv);
-            log("diverativeFunctionName: %s : %s",originalFunctionname+"'",diverativeBody);
-            //functions.put(functionname,new FunctionNode(new Label(functionname),List.of(new Label(param)),diverativeBody));
-            functions.put(originalFunctionname+"'",new FunctionNode(new Label(originalFunctionname+"'"),List.of(new Label(param)),diverativeBody));
+            derivativeBody = derivativeBody.accept(rv);
+            log("diverativeFunctionName: %s : %s",originalFunctionname+"'",derivativeBody);
+            //functions.put(functionname,new FunctionNode(new Label(functionname),List.of(new Label(param)),derivativeBody));
+            functions.put(originalFunctionname+"'",new FunctionNode(new Label(originalFunctionname+"'"),List.of(new Label(param)),derivativeBody));
 
-            return diverativeBody;
+            return derivativeBody;
         }
 
         return functionBody;

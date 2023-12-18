@@ -51,7 +51,7 @@ public final class BasicBlackboard implements Blackboard {
 	 * @see de.fh_muenster.blackboard.Blackboard#register(de.fh_muenster.blackboard.KnowledgeSource)
 	 */
 	@Override
-	public <Missgeburt, Solution> void register(KnowledgeSource<Missgeburt, Solution> ks) {
+	public <Problem, Solution> void register(KnowledgeSource<Problem, Solution> ks) {
 		if (!SOLVERS.contains(ks)) {
 			SOLVERS.add(ks);
 		}

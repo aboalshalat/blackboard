@@ -28,7 +28,6 @@ import java.util.List;
  * A script parser as KnowledgeSource to create an AST.
  */
 public abstract class Parser implements KnowledgeSource<String, AST<?>> {
-
 	public Parser() {
 		Blackboard blackboard = Blackboard.getInstance();
 		blackboard.register(this);
