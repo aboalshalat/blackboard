@@ -21,6 +21,7 @@ package de.fh_muenster.blackboard.scripting;
 
 import de.fh_muenster.blackboard.Blackboard;
 import de.fh_muenster.blackboard.KnowledgeSource;
+import java.util.List;
 
 /**
  * A script parser as KnowledgeSource to create an AST.
@@ -125,7 +126,7 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 	 * @param v value
 	 * @return AST
 	 */
-	protected AST<String> node(String s) {
+	protected AST<String> node (String s) {
 		return AST.of(s);
 	}
 
@@ -140,10 +141,33 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 		return new AssignNode(id, expr);
 	}
 
+	
+	/**
+	 * Factory method to create an Sign AST.
+	 * 
+	 * @param term  the value
+	 * @param sign	the sign (+|-)
+	 * @return AST
+	 */
+	protected AST<?> node(AST<?> term, String sign) {
+		switch(sign) {
+		case "+":
+			return new SignNode(term, Operation.PLUS);
+		case "-":
+			return new SignNode(term, Operation.MINUS);
+		case ")":
+			return new BracketNode(term);
+		default:
+			throw new IllegalArgumentException("unknown node");
+		}
+		
+	}
 	/**
 	 * Factory method to create an arithmetic operation AST.
 	 * 
-	 * @param v value
+	 * @param ls leftSide of the term
+	 * @param s the operation
+	 * @param rs the rightSide of the term
 	 * @return AST
 	 */
 	protected AST<?> node(AST<?> ls, String s, AST<?> rs) {
@@ -157,8 +181,33 @@ public abstract class Parser implements KnowledgeSource<String, AST<?>> {
 			return new TimesNode(ls, rs);
 		case DIVIDE:
 			return new DivideNode(ls, rs);
+		case POWER:
+			return new PowerNode(ls, rs);
+		case POWER2:
+			return new PowerNode2(ls, rs);
 		default:
 			throw new IllegalArgumentException("unknown operation: " + s);
 		}
+	}
+	
+	/**
+	 * Factory method to create an Function AST.
+	 * 
+	 * @param v value
+	 * @return AST
+	 */
+	protected AST<?> node(AST<String> fName, List<AST<String>> params, AST<?> body){
+		return new FunctionNode(fName, params, body);
+	}
+	
+	/**
+	 * Factory method to create an FunctionCall AST.
+	 * 
+	 * @param fName Function Name
+	 * @param variables could be expressions
+	 * @return AST
+	 */
+	protected AST<?> node(AST<String> fName, List<AST<?>> variables){
+		return new FunctionCallNode(fName, variables);
 	}
 }

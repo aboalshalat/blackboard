@@ -21,8 +21,10 @@ package de.fh_muenster.blackboard.scripting;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -65,4 +67,114 @@ class StringVisitorTest {
 		String expected = task.replace(" ", "");
 		assertEquals(expected, returned);
 	}
+	// Test Mult
+	@Test
+	@Timeout(2)
+	void testMult() throws Exception {
+		String task = "  4   *   3.2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	// Test Divide
+	@Test
+	@Timeout(2)
+	void testDivide() throws Exception {
+		String task = "  4.0   /   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	// Test Power
+	@Test
+	@Timeout(2)
+	void testPower() throws Exception {
+		String task = "  4.0  ^   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	// Test Power2
+	@Test
+	@Timeout(2)
+	void testPower1() throws Exception {
+		String task = "  4.0   **   2";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	//bracket Test
+	@Test
+	@Disabled
+	@Timeout(2)
+	void testBracket() throws Exception{
+		String task = "4 * (4 + 5)";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	//breaket Test
+	@Test
+	@Timeout(2)
+	void illegalBracket(){
+		Exception exeption = assertThrows(IllegalArgumentException.class, () -> {
+		String task = "4 * 6 + 4 - 5)";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+		});
+	}
+	
+	@Test
+	@Timeout(2)
+	void illegalBracket2(){
+		Exception exeption = assertThrows(IllegalArgumentException.class, () -> {
+		String task = "(4 + 6 + 4 - 5";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+		});
+	}
+	
+	// signTests
+	@Test
+	@Timeout(2)
+	void testNegativeSign() throws Exception{
+		String task = " -4";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testNegativeSign2() throws Exception{
+		String task = " +4";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	//todo fix
+	@Test
+	@Disabled
+	@Timeout(2)
+	void testNegativeSign3() throws Exception{
+		String task = "5 + 5 + 4";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+	
+	@Test
+	@Timeout(2)
+	void testMultiNegativeSigns() throws Exception{
+		String task = "-5--6";
+		String returned = blackboard.answer(String.class, task);
+		String expected = task.replace(" ", "");
+		assertEquals(expected, returned);
+	}
+
 }

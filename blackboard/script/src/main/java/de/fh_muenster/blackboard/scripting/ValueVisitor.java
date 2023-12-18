@@ -18,11 +18,18 @@
  *
  */
 package de.fh_muenster.blackboard.scripting;
+import java.lang.Math;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Stack;
+import java.util.function.Function;
 
 /**
  * 
  */
 public class ValueVisitor extends AbstractAstVisitor<Double> {
+	public static Map<String, Stack<AST<?>>> mapstack = new HashMap<>();
 
 	/**
 	 * (non-Javadoc)
@@ -59,7 +66,30 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 		case PLUS:
 			ret = ls + rs;
 			break;
-		// TODO rest of the operations missing
+		case MINUS:
+			ret = ls - rs;
+			break;
+		case DIVIDE:
+			if(rs == 0) {
+				throw new IllegalArgumentException("division by zero");
+			}
+			ret = ls / rs;
+			break;
+		case TIMES:
+			ret = ls * rs; 
+			break;
+		case POWER:
+			if(ls < 0 && rs < 1 && rs > -1) {
+				throw new IllegalArgumentException("complex number");
+			}
+			ret = Math.pow(ls, rs);
+			break;
+		case POWER2:
+			if(ls < 0 && rs < 1 && rs > -1) {
+				throw new IllegalArgumentException("complex number");
+			}
+			ret = Math.pow(ls, rs);
+			break;
 		default:
 			throw new IllegalArgumentException("unkown operation: " + op);
 		}
@@ -71,10 +101,12 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 * 
 	 * @see de.fh_muenster.blackboard.scripting.AstVisitor#visit(de.fh_muenster.blackboard.scripting.AssignNode)
 	 */
-	@Override
+	@Override 
 	public Double visit(AssignNode n) {
-		// TODO
-		throw new IllegalStateException("not implemented yet");
+		double value = n.right().accept(this);
+		System.out.format("Value Visitor Return: = %f", value);
+		return value;
+		
 	}
 
 	/**
@@ -84,8 +116,54 @@ public class ValueVisitor extends AbstractAstVisitor<Double> {
 	 */
 	@Override
 	public Double visit(Label n) {
-		// TODO
-		throw new IllegalStateException("not implemented yet");
+		try {
+			AST<?> value= mapstack.get(n.data()).pop();
+			if (value.data() instanceof Double || value.data() instanceof Long)
+				mapstack.get(n.data()).push(value);
+			return value.accept(this);
+		}catch(NullPointerException e) {
+			System.err.printf("There is no %s Label in the Stack",(String)n.data());
+			throw new IllegalArgumentException();
+		}
+	}
+	
+	@Override
+	public Double visit(BracketNode b) {
+		return b.left().accept(this);
+		}
+
+	@Override
+	public Double visit(FunctionNode n) {
+		return n.body().accept(this);
+	}
+	/**
+	 * (non-Javadoc)
+	 * 
+	 * reads the SignNode
+	 * inverts the double value, if sign is negative else return double value
+	 */
+	@Override
+	public Double visit(SignNode n) {
+		double m = n.left().accept(this);
+		Operation e = n.getOperation();
+		if(e == Operation.MINUS) {
+			return (-1) * m;
+		}else {
+			return m;
+		}
+	} 
+	@Override
+	public Double visit(FunctionCallNode n) {
+		FunctionVisitor functionVisitor = new FunctionVisitor();
+		Function<double[],Double> function = functionVisitor.visit(n);
+
+		List<AST<?>> values = n.values();
+		double[] args = new double[values.size()];
+
+		for (int i = 0; i < args.length ; i++) {
+			args[i] = values.get(i).accept(this);
+		}
+		return function.apply(args);
 	}
 
 }

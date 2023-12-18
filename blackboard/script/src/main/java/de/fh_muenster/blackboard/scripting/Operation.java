@@ -26,7 +26,7 @@ import java.util.Objects;
  */
 public enum Operation {
 
-	PLUS("+"), MINUS("-"), TIMES("*"), DIVIDE("/");
+	PLUS("+"), MINUS("-"), TIMES("*"), DIVIDE("/"), POWER("^"), POWER2("**");
 
 	Operation(String s) {
 		op = Objects.requireNonNull(s, "op is null");

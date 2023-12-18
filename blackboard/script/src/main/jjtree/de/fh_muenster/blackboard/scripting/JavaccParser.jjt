@@ -56,7 +56,9 @@ public class JavaccParser extends Parser {
 		} catch (ParseException e) {
 			//e.printStackTrace();
 			throw new IllegalArgumentException(stm);
-		}
+		} catch (TokenMgrError e) {
+		  	throw new IllegalArgumentException(stm);
+		  }
 		return ret;
 	}  
 }
@@ -112,35 +114,75 @@ TOKEN : {  < TIMES : "*" > }
 TOKEN : {  < DIVIDE: "/" > }  
 TOKEN : {  < POWER : "^" | "**" > }  
 TOKEN : {  < LPARA : "(" > }  
-TOKEN : {  < RPARA : ")" > }  
+TOKEN : {  < RPARA : ")" > }
+TOKEN : {  < COMMA : "," > }
 
 
 /** statement. */
 protected AST<?> statement(): {
-  AST<?> n=null;}
+  AST<?> n=null, m = null; }
 {
-  (   // TODO functions are missing
-      LOOKAHEAD(3) n = assignment()
-    | LOOKAHEAD(2) n = expr()
-  )
+  (
+  (LOOKAHEAD(5) n = function() |LOOKAHEAD(2) n = assignment()| n = expr()) (<SEMI>)?)*
+  <EOF>
   {
     return n;
   }
 }
 
+protected AST<?> functionCall(): {
+List<AST<?>> expressionList = new ArrayList<AST<?>>();
+AST<String> fname; AST<?> exp, exprs, n;
+}
+    {
+    //Functioncall, via Functionname, values, exprs
+        (fname = id() <LPARA> exp = expr() {expressionList.add(exp);} (<COMMA> exprs = expr() {expressionList.add(exprs);})* <RPARA>
+            {
+             n = node(fname, expressionList);
+            }
+            )
+        {
+           return n;
+        }
+}
+
+protected AST<?> function(): {
+  AST< ?> n = null, e = null; AST<String> fname, p, x;
+  List<AST<String>> plist = new ArrayList<AST<String>>();
+  }
+  {
+    (fname = id() < LPARA> x=id() {plist.add(x);} (<COMMA> p = id() {plist.add(p);})*  < RPARA> < ASSIGN> e = expr()
+    {
+    n = node(fname, plist, e);
+      }
+    )
+    {
+      return n;
+      }
+
+}
+
+
 /** assignment. */
 protected AST<?> assignment(): {
   AST<?> n=null, m = null;  AST<String> id;}
 {
-  ( id = id() < ASSIGN > m = expr() {n = node(id,m);  return n; }) 
+  (id = id() < ASSIGN > m = expr()
+  	{
+   	 n = node(id,m);
+  	})
+  {
+    return n;
+  }
 }
+
 
 
 /** additive expression. */
 protected AST<?> expr(): {
   AST<?> n=null, m = null;
   Token op=null;}
-{  // TODO more arithmetic operations are missing with appropriate  rang.
+{  
   ( n = term()
       (   (op=< PLUS > |op=< MINUS >) m=term()
           {
@@ -153,12 +195,13 @@ protected AST<?> expr(): {
    }
 }
 
+// Add Mult and Divide
 protected AST<?> term(): {
   AST<?> n=null, m = null;
   Token op=null;}
-{  // TODO more arithmetic operations are missing with appropriate  rang.
-  ( n = leaf()
-      (   (op=< TIMES > |op=< DIVIDE >) m=leaf()
+{ 
+  ( n = power() 
+      (   (op=<TIMES> |op=< DIVIDE > ) m=power()
           {
               n = node(n,op.image,m);
           }
@@ -169,18 +212,59 @@ protected AST<?> term(): {
    }
 }
 
-protected AST<?> leaf(): {
+
+protected AST<?> power(): {
   AST<?> n=null, m = null;
   Token op=null;}
-{
-  ( n = id()
-  | n = integer()
-  | n = floating()
+{ 
+  ( n = leaf()
+      (   (op= <POWER>) m=power()
+          {
+              n = node(n,op.image,m);
+          }
+      )* 
   ) 
    {
 	return n;
    }
 }
+
+// supported breakest
+protected AST<?> factor(): {
+  AST<?> n=null;Token s = null;}
+{
+  ( <LPARA> n=expr() s = <RPARA>
+  )
+   {
+     if(s != null) {
+       return node(n, s.image);
+       }
+    else {
+      	return n;
+      }
+
+   }
+}
+
+
+protected AST<?> leaf(): {
+  AST<?> n=null, m = null;
+  Token op=null, s = null;}
+{
+  (s = <PLUS > | s = < MINUS>)?
+  ( n = factor()
+  | (LOOKAHEAD(2) n = functionCall() | n = id())
+  | n = integer()
+  | n = floating()
+  ) 
+   {
+    if(s != null) {
+      return node(n, s.image);
+       }
+	return n;
+   }
+}
+
 
 /** an identifier. */
 protected AST<String> id(): {Token t;} {

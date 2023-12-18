@@ -19,6 +19,8 @@
  */
 package de.fh_muenster.blackboard.scripting;
 
+import java.util.Stack;
+
 /**
  * Node for an assignment id = expr.
  */
@@ -30,6 +32,11 @@ public class AssignNode extends AbstractBinaryNode<String> {
 	 */
 	AssignNode(AST<String> id, AST<?> expr) {
 		super(id, "=", expr);
+		if (!ValueVisitor.mapstack.containsKey(id.data())){
+			ValueVisitor.mapstack.put(id.data(),new Stack<>());
+		}
+		ValueVisitor.mapstack.get(id().data()).push(expr);
+	
 	}
 
 	/**
