@@ -145,7 +145,7 @@ public class LinearAlgebraTest {
     public void testMeasureTimeQuick()throws Exception{
         LinearAlgebra.measureTime(new int[]{128,256,512,1024});
     }
-    @Disabled
+
     @Test
     public void testMeasureTimeLong()throws Exception{
         LinearAlgebra.measureTime(new int[]{128,256,512,1024,2048,4096});
