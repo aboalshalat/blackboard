@@ -4,7 +4,8 @@
 
 plugins {
     id 'de.fh_muenster.blackboard.java-library-conventions'
-    id 'org.javacc.javacc' version '3.0.0'    
+    id 'org.javacc.javacc' version '3.0.0'
+    id 'cpp'
 }
 
 dependencies {

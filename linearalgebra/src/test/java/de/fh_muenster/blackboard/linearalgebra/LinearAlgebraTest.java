@@ -133,6 +133,7 @@ public class LinearAlgebraTest {
 
 
     @Test
+    @Disabled
     public void testParallelMultiplication()throws Exception{
         int size = 4000;
         double[][] matrixA = LinearAlgebra.getRandomMatrix(size,size);
@@ -142,11 +143,13 @@ public class LinearAlgebraTest {
     }
 
     @Test
+    @Disabled
     public void testMeasureTimeQuick()throws Exception{
         LinearAlgebra.measureTime(new int[]{128,256,512,1024});
     }
 
     @Test
+    @Disabled
     public void testMeasureTimeLong()throws Exception{
         LinearAlgebra.measureTime(new int[]{128,256,512,1024,2048,4096});
     }

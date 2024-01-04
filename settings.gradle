@@ -13,4 +13,5 @@ plugins {
 rootProject.name = 'blackboard'
 include('core', 'script', 'linearalgebra')
 include 'linearalgebra'
+include 'Analysis'
 
