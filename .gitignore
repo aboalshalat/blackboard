@@ -16,3 +16,4 @@ build
 /.settings/org.eclipse.core.resources.prefs
 .DS_Store
 /.idea/.name
+/analysis/src/main/java/de/fh_muenster/blackboard/analysis/JNA.java
