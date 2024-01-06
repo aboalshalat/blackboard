@@ -1,8 +1,8 @@
 package de.fh_muenster.blackboard.analysis;
 
-public class Function implements FunctionJNA {
+public class Fct implements FunctionJNA {
     java.util.function.Function<Double,Double> function;
-    public Function(java.util.function.Function<Double,Double> function){
+    public Fct(java.util.function.Function<Double,Double> function){
         this.function = function;
     }
 

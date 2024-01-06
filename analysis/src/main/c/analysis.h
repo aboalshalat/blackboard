@@ -2,14 +2,18 @@
 extern "C"{
 #endif
 
+#include <stdio.h>
+#include "stdlib.h"
+#include<string.h>
+#include <math.h>
 /** declare function pointer f(x). */
 
 typedef double (*function)(double x);
-
+//int calls;
+//double error;
 /**
 * Calculate f’(x) = df/dx at point x within given accuracy.
 */
-
 double differentiate(function f , double x, double accuracy);
 
 /**
