@@ -6,7 +6,7 @@ public class Integrator {
     public Integrator(){
         library = JNA.Library;
     }
-    double integrate(Function f, double a, double b, double accuracy){
-       return this.library.integrate(f,a,b,accuracy);
+    double integrate(Function f, double a, double b, double accuracy) {
+        return this.library.integrate(f, a, b, accuracy);
     }
 }
