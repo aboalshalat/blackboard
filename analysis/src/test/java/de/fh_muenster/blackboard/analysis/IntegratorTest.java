@@ -1,5 +1,6 @@
 package de.fh_muenster.blackboard.analysis;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -12,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class IntegratorTest extends AbstractNumericTest{
     Integrator integrator = new Integrator();
 
-    double eps = 1e-6;
     @Test
     @Timeout(1)
     public void testDifExp(){
@@ -52,24 +52,44 @@ public class IntegratorTest extends AbstractNumericTest{
     @Test
     public void testIdM(){
         Function<double[],Double> f = x->x[0];
-        double returned = integrator.integrate(f,0,2,eps);
+        double returned = integrator.integrate(f,0,2,delta);
         double expected = 2;
-        assertEquals(expected,returned, eps);
+        assertEquals(expected,returned, delta);
     }
     @Test
     public void testIntegrateRandomFunction() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             Function<double[], Double> f = x -> Math.random();
-    
-            double returned = integrator.integrate(f, 0, 2, eps);
+            double returned = integrator.integrate(f, 0, 2, delta);
         });
     }
     @Test
-    public void testDifferentiateAndIntegrateInEpsilonPrecision(){
+    public void testDifferentiateSinAndIntegrateInEpsilonPrecision(){
         task = "f(x)=sin(x); f'(x);";
         Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
         returned = integrator.integrate(difFunction,0,2,delta);
         task = "f(x)=sin(x); f(2);";
+        expected = blackboard.answer(Double.class,task);
+        assertEquals(expected,returned,delta);
+    }
+
+    @Test
+    @Disabled
+    public void testDifferentiateTanAndIntegrateInEpsilonPrecision(){
+        task = "f(x)=tan(x); f'(x);";
+        Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
+        returned = integrator.integrate(difFunction,0,1,delta);
+        task = "f(x)=tan(x); f(1);";
+        expected = blackboard.answer(Double.class,task);
+        assertEquals(expected,returned,delta);
+    }
+
+    @Test
+    public void testDifferentiateTan2AndIntegrateInEpsilonPrecision(){
+        task = "f(x)=-ln(cos(x)); f(1);";
+        Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
+        returned = integrator.integrate(difFunction,0,1,delta);
+        task = "f(x)=tan(x); f(1);";
         expected = blackboard.answer(Double.class,task);
         assertEquals(expected,returned,delta);
     }

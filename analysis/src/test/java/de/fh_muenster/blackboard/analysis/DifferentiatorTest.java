@@ -27,16 +27,30 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Timeout(1)
     public void testDifSin(){
         Function<double[],Double> f = x->Math.sin(x[0]);
-        
-        returned = differentiator.differentiate(f,1, delta);
-        expected = 1*Math.cos(1);
-        assertEquals(expected,returned, delta);
+        double x1;
+        for (int i = 0; i < 20; i++) {
+            x1 = Math.random();
+            returned = differentiator.differentiate(f,x1, delta);
+            expected = 1*Math.cos(x1);
+            assertEquals(expected,returned, delta);
+        }
+    }
+    @Test
+    @Timeout(1)
+    public void testDifCos(){
+        Function<double[],Double> f = x->Math.cos(x[0]);
+        double x1;
+        for (int i = 0; i < 20; i++) {
+            x1 = Math.random();
+            returned = differentiator.differentiate(f,x1, delta);
+            expected = -1*Math.sin(x1);
+            assertEquals(expected,returned, delta);
+        }
     }
     @Test
     @Timeout(1)
     public void testDifXPower2(){
         Function<double[],Double> f = x->x[0]*x[0];
-        
         task = "f(x)=x^2; y=f'(3);";
         expected = blackboard.answer(Double.class,task);
         returned = differentiator.differentiate(f,3, delta);
@@ -46,7 +60,6 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Timeout(1)
     public void testDiffReverseFunction(){
         Function<double[],Double> f = x->1/x[0];
-        
         task = "f(x)=1/x; y=f'(2);";
         expected = blackboard.answer(Double.class,task);
         returned = differentiator.differentiate(f,2, delta);
@@ -70,7 +83,6 @@ public class DifferentiatorTest extends AbstractNumericTest {
     public void testDifferentiateRandomFunction() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             Function<double[], Double> f = x -> Math.random();
-            
             returned = differentiator.differentiate(f, 0 , delta);
         });
     }
@@ -79,7 +91,6 @@ public class DifferentiatorTest extends AbstractNumericTest {
     public void test1DivXByZero(){
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, ()->{
             Function<double[],Double> f = x->1/x[0];
-            
             returned = differentiator.differentiate(f,0,delta);
         });
     }
