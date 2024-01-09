@@ -1,5 +1,7 @@
 package de.fh_muenster.blackboard.analysis;
 
+import java.util.function.Function;
+
 public class Integrator {
     JNA library;
     Errors errors;
@@ -7,11 +9,9 @@ public class Integrator {
         library = JNA.Library;
         errors = new Errors();
     }
-    public void testPath(){
-        System.out.println(library.s);
-    }
-    double integrate(Fct f, double a, double b, double accuracy) {
-        double result = this.library.integrate(f, a, b, accuracy);;
+    double integrate(Function<double[], Double> f, double a, double b, double accuracy) {
+        FunctionJNA fJNA = FunctionJNA.asFct(f);
+        double result = this.library.integrate(fJNA, a, b, accuracy);;
         String error = errors.errors();
         if (!error.isEmpty()){
             throw new IllegalArgumentException(error);

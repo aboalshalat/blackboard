@@ -1,5 +1,6 @@
 package de.fh_muenster.blackboard.analysis;
 
+import com.sun.jna.Function;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 
@@ -14,7 +15,7 @@ public interface JNA extends Library {
     static JNA Library = Native.load(s+"/build/libs/analysis/shared/libanalysis.so",JNA.class);
     //static JNA Library = Native.load("${buildDir}/analysis/build/libs/analysis/shared/libanalysis.dylib",JNA.class);
     //static JNA Library = Native.loadLibrary("analysis", JNA.class);
-         double integrate(Fct f, double a, double b, double accuracy);
-         double differentiate(Fct f , double x, double accuracy);
+         double integrate(FunctionJNA f, double a, double b, double accuracy);
+         double differentiate(FunctionJNA f, double x, double accuracy);
          String errors();
 }

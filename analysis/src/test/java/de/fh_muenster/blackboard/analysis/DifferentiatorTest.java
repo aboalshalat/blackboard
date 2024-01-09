@@ -11,45 +11,45 @@ import java.util.function.Function;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 public class DifferentiatorTest extends AbstractNumericTest {
+
     Differentiator differentiator = new Differentiator();
 
     @Test
     @Timeout(1)
     public void testDifExp(){
-        Function<Double,Double> f = x->Math.exp(x);
-        Fct fct = new Fct(f);
+        Function<double[],Double> f = x->Math.exp(x[0]);
         task = "f(x)=exp(x); y=f'(2);";
         expected = blackboard.answer(Double.class,task);
-        returned = differentiator.differentiate(fct,2, delta);
+        returned = differentiator.differentiate(f,2, delta);
         assertEquals(expected,returned, delta);
     }
     @Test
     @Timeout(1)
     public void testDifSin(){
-        Function<Double,Double> f = x->Math.sin(x);
-        Fct fct = new Fct(f);
-        returned = differentiator.differentiate(fct,1, delta);
+        Function<double[],Double> f = x->Math.sin(x[0]);
+        
+        returned = differentiator.differentiate(f,1, delta);
         expected = 1*Math.cos(1);
         assertEquals(expected,returned, delta);
     }
     @Test
     @Timeout(1)
     public void testDifXPower2(){
-        Function<Double,Double> f = x->x*x;
-        Fct fct = new Fct(f);
+        Function<double[],Double> f = x->x[0]*x[0];
+        
         task = "f(x)=x^2; y=f'(3);";
         expected = blackboard.answer(Double.class,task);
-        returned = differentiator.differentiate(fct,3, delta);
+        returned = differentiator.differentiate(f,3, delta);
         assertEquals(expected,returned, delta);
     }
     @Test
     @Timeout(1)
     public void testDiffReverseFunction(){
-        Function<Double,Double> f = x->1/x;
-        Fct fct = new Fct(f);
+        Function<double[],Double> f = x->1/x[0];
+        
         task = "f(x)=1/x; y=f'(2);";
         expected = blackboard.answer(Double.class,task);
-        returned = differentiator.differentiate(fct,2, delta);
+        returned = differentiator.differentiate(f,2, delta);
         assertEquals(expected,returned, delta);
     }
 
@@ -57,11 +57,11 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Test
     @Timeout(1)
     public void testDif(){
-        Function<Double,Double> f = x->Math.exp(x);
-        Fct fct = new Fct(f);
+        Function<double[],Double> f = x->Math.exp(x[0]);
+        
         task = "f(x)=exp(x); y=f'(2);";
         expected = blackboard.answer(Double.class,task);
-        returned = differentiator.differentiate(fct,2, delta);
+        returned = differentiator.differentiate(f,2, delta);
         assertEquals(expected,returned, delta);
     }
     //test divergent functions
@@ -69,19 +69,18 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Timeout(1)
     public void testDifferentiateRandomFunction() throws Exception{
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            Function<Double, Double> f = x -> Math.random();
-            Fct fct = new Fct(f);
-            returned = differentiator.differentiate(fct, 0 , delta);
+            Function<double[], Double> f = x -> Math.random();
+            
+            returned = differentiator.differentiate(f, 0 , delta);
         });
     }
     @Test
     @Timeout(1)
     public void test1DivXByZero(){
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, ()->{
-            Function<Double,Double> f = x->1/x;
-            Fct fct = new Fct(f);
-            returned = differentiator.differentiate(fct,0,delta);
+            Function<double[],Double> f = x->1/x[0];
+            
+            returned = differentiator.differentiate(f,0,delta);
         });
     }
-
 }
