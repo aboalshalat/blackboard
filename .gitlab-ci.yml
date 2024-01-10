@@ -9,7 +9,7 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 before_script:
-  - export GRADLE_USER_HOME=`pwd`/.gradle
+  - export GRADLE_USER_HOME=pwd/.gradle
   ## install a C++ compiler missing in the docker image
   ## - apt-get update -yqq
   ## - apt-get install -yqq --no-install-recommends g++
@@ -22,7 +22,7 @@ stages:          # List of stages for jobs, and their order of execution
 
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
-  script: gradle --build-cache clean linkDebug linkRelease build -x test
+  script: gradle --build-cache clean build -x test
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: push
@@ -49,13 +49,13 @@ unit-test-job:   # This job runs in the test stage.
       - gradle
       - .gradle
 
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  script: gradle --build-cache publishToMavenLocal -x build -x test
-  cache:
-    key: "$CI_COMMIT_REF_NAME"
-    policy: pull
-    paths:
-      - build
-      - gradle
-      - .gradle
+#deploy-job:      # This job runs in the deploy stage.
+#  stage: deploy  # It only runs when both jobs in the test stage complete successfully.
+#  script: gradle --build-cache publishToMavenLocal -x build -x test
+#  cache:
+#    key: "$CI_COMMIT_REF_NAME"
+#    policy: pull
+#    paths:
+#       - build
+#       - gradle
+#       - .gradle
