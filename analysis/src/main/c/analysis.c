@@ -22,7 +22,7 @@ double differentiate(function f , double x, double accuracy){
     error = 1;
     for (i = 0; (absolut(error) > accuracy); ++i) {
         if(i > 14){
-            sprintf(errorMessage,"f'(%f) is not divergent\n",x);
+            sprintf(errorMessage,"f'(%f) is divergent\n",x);
             printf("%s",errorMessage);
             return -1;
         }
@@ -46,7 +46,7 @@ double integrate(function f, double a, double b, double accuracy){
     for (int n = 1; absolut(error) > accuracy; ++n) {
         ++calls;
         if(n > 1000){
-            sprintf(errorMessage,"F(%f)-F(%f) is not divergent\n",a,b);
+            sprintf(errorMessage,"F(%f)-F(%f) is divergent\n",a,b);
             printf("%s",errorMessage);
             return -1;
         }
@@ -63,6 +63,7 @@ double integrate(function f, double a, double b, double accuracy){
     }
     return after;
 }
+
 char* errors(){
     //sprintf(errorMessage,"not divergent\n");
     return errorMessage;

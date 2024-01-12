@@ -6,6 +6,12 @@ public class Errors {
         library = JNA.Library;
     }
     String errors() {
-        return this.library.errors();
+        String error = "";
+        try {
+            error = this.library.errors();
+        }catch (UnsatisfiedLinkError e){
+            throw new IllegalArgumentException("errors function not implemented in C");
+        }
+        return error;
     }
 }

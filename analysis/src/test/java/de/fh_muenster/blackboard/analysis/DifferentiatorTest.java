@@ -56,6 +56,7 @@ public class DifferentiatorTest extends AbstractNumericTest {
         returned = differentiator.differentiate(f,3, delta);
         assertEquals(expected,returned, delta);
     }
+
     @Test
     @Timeout(1)
     public void testDiffReverseFunction(){
@@ -65,7 +66,6 @@ public class DifferentiatorTest extends AbstractNumericTest {
         returned = differentiator.differentiate(f,2, delta);
         assertEquals(expected,returned, delta);
     }
-
 
     @Test
     @Timeout(1)
@@ -81,7 +81,7 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Test
     @Timeout(1)
     public void testDifferentiateRandomFunction() throws Exception{
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(IllegalArgumentException.class, () -> {
             Function<double[], Double> f = x -> Math.random();
             returned = differentiator.differentiate(f, 0 , delta);
         });
@@ -89,9 +89,27 @@ public class DifferentiatorTest extends AbstractNumericTest {
     @Test
     @Timeout(1)
     public void test1DivXByZero(){
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, ()->{
+        assertThrows(IllegalArgumentException.class, ()->{
             Function<double[],Double> f = x->1/x[0];
             returned = differentiator.differentiate(f,0,delta);
         });
+    }
+    @Test
+    public void testDifferentiateTan2AndIntegrateInEpsilonPrecision(){
+        task = "f(x)=-ln(cos(x));";
+        Function<double[], Double> function = blackboard.answer(Function.class, task);
+        returned = differentiator.differentiate(function,1,delta);
+        task = "f(x)=tan(x); f(1);";
+        expected = blackboard.answer(Double.class,task);
+        assertEquals(expected,returned,delta);
+    }
+    @Test
+    public void testDifferentiateTanAndIntegrateInEpsilonPrecision(){
+        task = "f(x)=tan(x);";
+        Function<double[], Double> function = blackboard.answer(Function.class, task);
+        returned = differentiator.differentiate(function,1,delta);
+        task = "f(x)=tan(x); f'(1);";
+        expected = blackboard.answer(Double.class,task);
+        assertEquals(expected,returned,delta);
     }
 }

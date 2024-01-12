@@ -9,6 +9,8 @@ version = 'unspecified'
 repositories {
     mavenCentral()
 }
+def javaLibraryPath = "${buildDir}/libs/analysis/shared"
+def libName = "lib${project.name}.dylib"
 
 dependencies {
     implementation("net.java.dev.jna:jna:5.13.0")

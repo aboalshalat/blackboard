@@ -11,7 +11,13 @@ public class Integrator {
     }
     double integrate(Function<double[], Double> f, double a, double b, double accuracy) {
         FunctionJNA fJNA = FunctionJNA.asFct(f);
-        double result = this.library.integrate(fJNA, a, b, accuracy);;
+        double result = 0;
+        try {
+             result = this.library.integrate(fJNA, a, b, accuracy);;
+        }catch (UnsatisfiedLinkError error){
+            throw new IllegalArgumentException("Integrate Function not implemented in c");
+        }
+
         String error = errors.errors();
         if (!error.isEmpty()){
             throw new IllegalArgumentException(error);

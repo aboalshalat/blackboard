@@ -75,7 +75,7 @@ public class IntegratorTest extends AbstractNumericTest{
 
     @Test
     @Disabled
-    public void testDifferentiateTanAndIntegrateInEpsilonPrecision(){
+    public void testIntegrateTanAndIntegrateInEpsilonPrecision(){
         task = "f(x)=tan(x); f'(x);";
         Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
         returned = integrator.integrate(difFunction,0,1,delta);
@@ -85,12 +85,21 @@ public class IntegratorTest extends AbstractNumericTest{
     }
 
     @Test
-    public void testDifferentiateTan2AndIntegrateInEpsilonPrecision(){
-        task = "f(x)=-ln(cos(x)); f(1);";
+    public void testIntegrateTan2AndIntegrateInEpsilonPrecision(){
+        task = "f(x)=-ln(cos(x));f'(x)";
         Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
-        returned = integrator.integrate(difFunction,0,1,delta);
-        task = "f(x)=tan(x); f(1);";
+        returned = integrator.integrate(difFunction,0, 1,delta);
+        task = "f(x)=-ln(cos(x)); f(1);";
         expected = blackboard.answer(Double.class,task);
+        assertEquals(expected,returned,delta);
+    }
+    @Test
+    public void testDifferentiatTan2AndIntegrateInEpsilonPrecision(){
+        String task = "f(x)=-sin(x); f'(x)";
+        Function<double[], Double> difFunction = blackboard.answer(Function.class, task);
+        double returned = integrator.integrate(difFunction,0,1,delta);
+        task = "f(x)=-sin(x); f(1);";
+        double expected = blackboard.answer(Double.class,task);
         assertEquals(expected,returned,delta);
     }
 }
